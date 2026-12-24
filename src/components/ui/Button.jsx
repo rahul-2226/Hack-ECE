@@ -3,17 +3,17 @@ import { cn } from '../../utilities/cn';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-[#1c1b19] text-[#fbf9f5] font-medium hover:bg-[#33302b] active:bg-[#0e0d0c] shadow-xs border border-[#1c1b19]',
+    'bg-gradient-to-b from-[#257BFF] to-[#0D63F3] text-white font-semibold hover:brightness-110 active:translate-y-[0.5px] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(4,24,82,0.3)] border border-[#0B53C6]/50',
   primaryCyan:
-    'bg-[#1c1b19] text-[#fbf9f5] font-medium hover:bg-[#33302b] active:bg-[#0e0d0c] shadow-xs border border-[#1c1b19]',
+    'bg-gradient-to-b from-[#257BFF] to-[#0D63F3] text-white font-semibold hover:brightness-110 active:translate-y-[0.5px] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(4,24,82,0.3)] border border-[#0B53C6]/50',
   secondary:
-    'bg-[#8c6d46] text-[#fbf9f5] font-medium hover:bg-[#735836] active:bg-[#5b452a] shadow-xs border border-[#8c6d46]',
+    'bg-[#0F172A] text-white font-medium hover:bg-[#1E293B] active:bg-[#020617] shadow-xs border border-[#0F172A]',
   outline:
-    'bg-[#fbf9f5] text-[#1c1b19] border border-[#cfc5b3] hover:bg-[#ebe4d8] hover:border-[#b9ac96] shadow-2xs',
+    'bg-white text-[#0F172A] border border-slate-300 hover:bg-[#F1F5FB] hover:border-[#146EF5]/50 shadow-2xs',
   ghost:
-    'bg-transparent text-[#544f46] hover:bg-[#ebe4d8]/80 hover:text-[#1c1b19] border border-transparent',
+    'bg-transparent text-[#475569] hover:bg-[#E9EFF8] hover:text-[#0F172A] border border-transparent',
   danger:
-    'bg-[#8b2f24] text-[#fbf9f5] hover:bg-[#71251c] active:bg-[#591c15] shadow-xs border border-transparent',
+    'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-xs border border-transparent',
 };
 
 const SIZE_CLASSES = {
@@ -46,7 +46,7 @@ export function Button({
       disabled={isDisabled}
       className={cn(
         'inline-flex items-center justify-center font-medium transition-all duration-150 ease-out cursor-pointer',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1c1b19]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3efe7]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146EF5]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#E9EFF8]',
         'disabled:opacity-50 disabled:pointer-events-none',
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
         SIZE_CLASSES[size] || SIZE_CLASSES.md,

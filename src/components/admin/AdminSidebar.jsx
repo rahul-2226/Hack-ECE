@@ -38,18 +38,24 @@ const ADMIN_NAV_ITEMS = [
  */
 export function AdminSidebar({ isOpen, onClose }) {
   const navContent = (
-    <div className="liquid-glass-subtle flex h-full flex-col border-r border-white/75">
+    <div
+      className="flex h-full flex-col border-r border-white/10 text-white"
+      style={{
+        background:
+          'radial-gradient(120% 90% at 15% 6%, #1346A8 0%, #0A2050 48%, #050E26 100%)',
+      }}
+    >
       {/* Brand */}
-      <div className="flex h-14 items-center justify-between border-b border-white/70 px-4">
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1c1b19] text-[#fbf9f5] shadow-xs">
+      <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#257BFF] text-white shadow-sm ring-1 ring-white/20">
             <Cpu className="h-4 w-4" aria-hidden="true" />
           </span>
           <div className="leading-tight">
-            <p className="font-display text-sm font-bold tracking-tight text-[#1c1b19]">
+            <p className="font-display text-sm font-bold tracking-tight text-white">
               ECE Exam Control
             </p>
-            <p className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#8c6d46]">
+            <p className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#56E0E8]">
               Organizer Console
             </p>
           </div>
@@ -59,7 +65,7 @@ export function AdminSidebar({ isOpen, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close sidebar"
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#04182e] lg:hidden cursor-pointer"
+          className="rounded-lg p-1.5 text-sky-200/70 hover:bg-white/10 hover:text-white lg:hidden cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
@@ -81,8 +87,8 @@ export function AdminSidebar({ isOpen, onClose }) {
                 cn(
                   'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
                   isActive
-                    ? 'liquid-nav-active text-[#fbf9f5] font-medium'
-                    : 'text-[#544f46] hover:bg-[#ebe4d8]/75 hover:text-[#1c1b19]'
+                    ? 'bg-[#257BFF] text-white font-semibold shadow-sm ring-1 ring-white/20'
+                    : 'text-sky-100/75 hover:bg-white/10 hover:text-white'
                 )
               }
             >

@@ -57,7 +57,13 @@ export function AdminLogin() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-transparent text-[#04182e] lg:grid lg:grid-cols-12">
       {/* Left Branding Panel */}
-      <aside className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#04182e] via-[#06284d] to-[#09396b] px-6 py-8 text-[#f0f7ff] sm:px-10 sm:py-10 lg:col-span-5 lg:px-12 lg:py-12">
+      <aside
+        className="relative flex flex-col justify-between overflow-hidden px-6 py-8 text-white sm:px-10 sm:py-10 lg:col-span-5 lg:px-12 lg:py-12"
+        style={{
+          background:
+            'radial-gradient(120% 90% at 15% 12%, #1346A8 0%, #0A2050 48%, #050E26 100%)',
+        }}
+      >
         <div className="relative z-10 flex items-center justify-between gap-4">
           <Link to="/login" className="inline-flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0e61ba] text-white shadow-sm ring-1 ring-white/15">

@@ -2,21 +2,21 @@ import React from 'react';
 import { cn } from '../../utilities/cn';
 
 const BADGE_VARIANTS = {
-  neutral: 'bg-[#ebe4d8] text-[#4a463f] border-[#d4cab8]',
-  primary: 'bg-[#1c1b19] text-[#fbf9f5] border-[#1c1b19]',
-  cyan: 'bg-[#f2eadc] text-[#6e5434] border-[#d6c5ab]',
-  success: 'bg-[#eaf0ec] text-[#2f4f3b] border-[#bfd0c5]',
-  warning: 'bg-[#f6efe2] text-[#78521c] border-[#e3d0b0]',
-  danger: 'bg-[#f6ebe9] text-[#803227] border-[#e0c1bc]',
+  neutral: 'bg-[#F1F5FB] text-[#475569] border-[#CBD5E1]',
+  primary: 'bg-[#EFF6FF] text-[#146EF5] border-[#BFDBFE]',
+  cyan: 'bg-[#ECFEFF] text-[#0E7490] border-[#A5F3FC]',
+  success: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
+  warning: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
+  danger: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
 };
 
 const DOT_VARIANTS = {
-  neutral: 'bg-[#7c7568]',
-  primary: 'bg-[#d6c5ab]',
-  cyan: 'bg-[#8c6d46]',
-  success: 'bg-[#3f6b4e]',
-  warning: 'bg-[#a6742b]',
-  danger: 'bg-[#9b3d30]',
+  neutral: 'bg-[#64748B]',
+  primary: 'bg-[#146EF5]',
+  cyan: 'bg-[#06B6D4]',
+  success: 'bg-[#10B981]',
+  warning: 'bg-[#F59E0B]',
+  danger: 'bg-[#EF4444]',
 };
 
 /**

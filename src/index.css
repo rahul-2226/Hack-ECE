@@ -26,17 +26,17 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #f3efe7;
-    --bg-surface: #fbf9f5;
-    --text-primary: #1c1b19;
-    --text-secondary: #4a463f;
-    --text-muted: #6f695e;
-    --border-subtle: #e5decb;
-    --border-default: #cfc5b3;
-    --border-strong: #1c1b19;
-    --accent-primary: #1c1b19;
-    --accent-hover: #33302b;
-    --accent-secondary: #8c6d46;
+    --bg-canvas: #F6F8FC;
+    --bg-surface: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --border-subtle: #E2E8F0;
+    --border-default: #CBD5E1;
+    --border-strong: #146EF5;
+    --accent-primary: #146EF5;
+    --accent-hover: #0B53C6;
+    --accent-secondary: #35B6FF;
   }
 
   html {
@@ -45,12 +45,9 @@
   }
 
   body {
-    background-color: #f3efe7;
+    background-color: #E9EFF8;
     background-image:
-      radial-gradient(64rem 40rem at 8% -6%, rgba(255, 253, 249, 0.9), transparent 62%),
-      radial-gradient(52rem 36rem at 92% 4%, rgba(214, 197, 171, 0.34), transparent 60%),
-      radial-gradient(48rem 34rem at 76% 96%, rgba(223, 215, 200, 0.38), transparent 60%),
-      linear-gradient(180deg, #f3efe7 0%, #ede7db 54%, #f2ede3 100%);
+      radial-gradient(95% 85% at 52% 48%, #F6F8FC 0%, #E9EFF8 58%, #DCE5F3 100%);
     background-attachment: fixed;
     color: var(--text-primary);
     margin: 0;
@@ -83,91 +80,100 @@
 }
 
 /* ==========================================================================
-   Luxury Editorial — Milky Beige, Warm Ivory & Charcoal Black Surface System
+   Login-Matched Cool Porcelain & Royal Blue Surface System
    ========================================================================== */
 .liquid-glass {
-  background: #fbf9f5;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid #dfd7c8;
+  background: linear-gradient(175deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 247, 252, 0.88) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 30px -20px rgba(28, 27, 25, 0.16),
-    0 1px 2px rgba(28, 27, 25, 0.04);
-  color: #1c1b19;
+    inset 0 1px 0 #FFFFFF,
+    0 12px 30px -18px rgba(15, 23, 42, 0.14),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  color: #0F172A;
 }
 
 .liquid-glass-subtle {
-  background: rgba(251, 249, 245, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-color: #e2dacb;
-  box-shadow: 0 2px 12px -8px rgba(28, 27, 25, 0.08);
-  color: #1c1b19;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 2px 12px -8px rgba(15, 23, 42, 0.08);
+  color: #0F172A;
 }
 
 .liquid-glass-strong {
-  background: #fdfcfa;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid #d5cbb9;
+  background: linear-gradient(175deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 247, 252, 0.94) 100%);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(15, 23, 42, 0.14);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 20px 44px -22px rgba(28, 27, 25, 0.22),
-    0 2px 6px rgba(28, 27, 25, 0.05);
-  color: #1c1b19;
+    inset 0 1px 0 #FFFFFF,
+    0 20px 44px -20px rgba(15, 23, 42, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  color: #0F172A;
 }
 
 .liquid-glass-interactive {
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .liquid-glass-interactive:hover {
-  background: #ffffff;
-  border-color: #1c1b19;
+  background: #FFFFFF;
+  border-color: rgba(20, 110, 245, 0.45);
   box-shadow:
-    0 18px 36px -18px rgba(28, 27, 25, 0.22),
-    0 2px 6px rgba(28, 27, 25, 0.05);
+    inset 0 1px 0 #FFFFFF,
+    0 16px 34px -16px rgba(20, 110, 245, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 .liquid-nav-active {
-  background: #1c1b19;
-  color: #fbf9f5 !important;
+  background: linear-gradient(180deg, #257BFF 0%, #0D63F3 100%);
+  color: #FFFFFF !important;
   border-left: none;
-  box-shadow: 0 8px 18px -10px rgba(28, 27, 25, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px -10px rgba(13, 99, 243, 0.55);
 }
 
 .liquid-nav-active svg {
-  color: #d6c5ab;
+  color: #E0F2FE;
 }
 
-/* Editorial light-theme harmony overrides */
+/* Harmony overrides matching Login's cool porcelain & slate palette */
 .text-\[\#04182e\],
-.text-\[\#06284d\] {
-  color: #1c1b19 !important;
+.text-\[\#06284d\],
+.text-\[\#1c1b19\] {
+  color: #0F172A !important;
 }
 .text-\[\#09396b\],
-.text-\[\#09396b\]\/85 {
-  color: #544f46 !important;
+.text-\[\#09396b\]\/85,
+.text-\[\#4a463f\],
+.text-\[\#544f46\] {
+  color: #475569 !important;
 }
-.text-\[\#0e61ba\] {
-  color: #1c1b19 !important;
+.text-\[\#0e61ba\],
+.text-\[\#8c6d46\] {
+  color: #146EF5 !important;
 }
 .text-slate-900,
 .text-slate-800 {
-  color: #1c1b19 !important;
+  color: #0F172A !important;
 }
 .text-slate-700,
 .text-slate-600 {
-  color: #544f46 !important;
+  color: #475569 !important;
 }
 .text-slate-500,
-.text-slate-400 {
-  color: #7c7568 !important;
+.text-slate-400,
+.text-\[\#6f695e\],
+.text-\[\#7c7568\] {
+  color: #64748B !important;
 }
 .bg-white,
 .bg-white\/85,
@@ -175,8 +181,10 @@
 .bg-white\/70,
 .bg-white\/55,
 .bg-white\/45,
-.bg-white\/35 {
-  background-color: #fbf9f5 !important;
+.bg-white\/35,
+.bg-\[\#fbf9f5\],
+.bg-\[\#fdfcfa\] {
+  background-color: #FFFFFF !important;
 }
 .bg-\[\#f0f7ff\],
 .bg-\[\#f0f7ff\]\/80,
@@ -184,13 +192,22 @@
 .bg-\[\#f0f7ff\]\/70,
 .bg-\[\#d4e4f7\],
 .bg-\[\#d4e4f7\]\/75,
+.bg-\[\#efe9de\],
+.bg-\[\#efe9de\]\/95,
+.bg-\[\#efe9de\]\/75,
+.bg-\[\#efe9de\]\/70,
+.bg-\[\#efe9de\]\/65,
+.bg-\[\#efe9de\]\/60,
+.bg-\[\#efe9de\]\/55,
+.bg-\[\#efe9de\]\/45,
+.bg-\[\#ebe4d8\],
 .bg-slate-50,
 .bg-slate-100,
 .bg-blue-50,
 .bg-blue-50\/80,
 .bg-blue-50\/60,
 .bg-cyan-50 {
-  background-color: #efe9de !important;
+  background-color: #F1F5FB !important;
 }
 .border-slate-200,
 .border-slate-200\/90,
@@ -202,12 +219,17 @@
 .border-blue-100,
 .border-blue-200,
 .border-blue-200\/80,
-.border-cyan-200 {
-  border-color: #ded6c7 !important;
+.border-cyan-200,
+.border-\[\#dfd7c8\],
+.border-\[\#d5cbb9\],
+.border-\[\#e6dfd1\],
+.border-\[\#d4cab8\] {
+  border-color: #DDE5F0 !important;
 }
 .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
-.divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #e6dfd1 !important;
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.divide-\[\#e6dfd1\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #E5ECF6 !important;
 }
 
 /* Keep PrismLogin white pill inputs crisp on dark theme & Chrome autofill */

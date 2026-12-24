@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Loader2,
   Lock,
+  LogIn,
   Maximize2,
   Minimize2,
   RefreshCw,
@@ -115,6 +116,24 @@ export function ExamViewerPanel({ round, allRounds, transitionNotice }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          {hasUrl && isActive && (
+            <a
+              href={round.activityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open directly in a browser tab (never blocked by popup blockers)"
+            >
+              <Button
+                variant="outline"
+                size="sm"
+                leftIcon={LogIn}
+                className="h-7 px-2.5 text-[11px]"
+              >
+                Open EDA Cloud
+              </Button>
+            </a>
+          )}
+
           {hasUrl && isActive && (
             <Button
               variant="outline"

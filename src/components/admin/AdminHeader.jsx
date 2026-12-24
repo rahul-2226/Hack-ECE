@@ -18,7 +18,7 @@ export function AdminHeader({ onOpenSidebar }) {
       : 'Event Scheduled';
 
   return (
-    <header className="liquid-glass-subtle sticky top-0 z-30 border-b border-white/75">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
       <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
         {/* Left: Mobile Sidebar Toggle + Title */}
         <div className="flex items-center gap-3">
@@ -51,14 +51,14 @@ export function AdminHeader({ onOpenSidebar }) {
               aria-expanded={profileOpen}
               className="inline-flex items-center gap-2 rounded-xl border border-white/80 bg-white/55 px-3 py-1.5 text-left shadow-xs backdrop-blur-md transition-colors hover:bg-white/80 cursor-pointer"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1c1b19] text-[#d6c5ab]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#146EF5]">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="hidden sm:block leading-tight">
-                <p className="text-xs font-semibold text-[#1c1b19]">
+                <p className="text-xs font-semibold text-[#0F172A]">
                   {adminSession?.name || 'Event Organizer'}
                 </p>
-                <p className="font-mono text-[11px] text-[#8c6d46]">
+                <p className="font-mono text-[11px] text-[#146EF5]">
                   {adminSession?.username || 'ADMIN001'}
                 </p>
               </div>

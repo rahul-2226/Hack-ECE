@@ -2,14 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
   ChevronRight,
-  FileText,
-  ListChecks,
+  Cpu,
   Lock,
   MousePointerClick,
-  ShieldCheck,
-  Target,
 } from 'lucide-react';
 import { DashboardProvider, useDashboard, useEventData } from '../../context';
 import { MinimalExamHeader } from '../../components/exam/MinimalExamHeader';
@@ -17,14 +15,7 @@ import {
   FinalConfirmationModal,
   FirstConfirmationModal,
 } from '../../components/problem-statements';
-import { Badge, Button } from '../../components/ui';
 import { cn } from '../../utilities/cn';
-
-const DIFFICULTY_BADGE = {
-  Beginner: 'cyan',
-  Intermediate: 'primary',
-  Advanced: 'warning',
-};
 
 function ProblemStatementContent() {
   const navigate = useNavigate();
@@ -32,7 +23,7 @@ function ProblemStatementContent() {
   const { team, selectedProblemStatement, lockProblemStatement } =
     useDashboard();
 
-  // Right-side statement stays hidden until the participant clicks a PS in the left navbar
+  // Right-side statement stays hidden until the participant clicks a PS in the left rail
   const [activePsId, setActivePsId] = useState(null);
 
   const [candidatePs, setCandidatePs] = useState(null);
@@ -95,7 +86,6 @@ function ProblemStatementContent() {
       setActivePsId(candidatePs.id);
       setIsLockSuccess(true);
 
-      // Keep modal briefly on success state, then close so user sees locked state & Next button clearly
       redirectTimerRef.current = window.setTimeout(() => {
         setConfirmStage(0);
         setCandidatePs(null);
@@ -113,30 +103,36 @@ function ProblemStatementContent() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-transparent text-[#1c1b19] lg:h-screen lg:overflow-hidden">
+    <div className="flex min-h-screen flex-col bg-white text-[#0F172A] lg:h-screen lg:overflow-hidden">
       <MinimalExamHeader />
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        {/* LEFT NAVBAR — All Problem Statements Open & Selectable */}
+        {/* LEFT — Deep Sapphire Problem Statement Rail */}
         <aside
           aria-label="Problem Statements Navigation"
-          className="flex w-full shrink-0 flex-col border-b border-[#dfd7c8] bg-[#fbf9f5] lg:w-[320px] lg:border-b-0 lg:border-r xl:w-[350px]"
+          className="relative flex w-full shrink-0 flex-col overflow-hidden text-white lg:w-[340px] xl:w-[380px]"
+          style={{
+            background:
+              'radial-gradient(120% 90% at 15% 8%, #1346A8 0%, #0A2050 50%, #050E26 100%)',
+          }}
         >
-          <div className="flex shrink-0 items-center justify-between border-b border-[#dfd7c8] bg-[#efe9de]/65 px-5 py-3.5">
+          <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4">
             <div>
-              <h2 className="font-display text-sm font-bold tracking-tight text-[#1c1b19]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#56E0E8]">
+                Stage 3 of 5
+              </p>
+              <h2 className="mt-0.5 font-display text-base font-bold tracking-tight text-white">
                 Problem Statements
               </h2>
-              <p className="text-[11px] text-[#6f695e]">
-                Select any PS to view details
-              </p>
             </div>
-            <Badge variant="neutral">{problemStatements.length}</Badge>
+            <span className="rounded-md border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-100">
+              {problemStatements.length}
+            </span>
           </div>
 
           <nav
             aria-label="Problem statements list"
-            className="flex-1 divide-y divide-[#e6dfd1] overflow-y-auto"
+            className="flex-1 divide-y divide-white/[0.07] overflow-y-auto"
           >
             {problemStatements.map((ps) => {
               const isActive = activePsId === ps.id;
@@ -149,40 +145,35 @@ function ProblemStatementContent() {
                   onClick={() => setActivePsId(ps.id)}
                   aria-current={isActive ? 'true' : undefined}
                   className={cn(
-                    'group flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors cursor-pointer',
+                    'group flex w-full items-center justify-between gap-3 border-l-[3px] px-6 py-4 text-left transition-colors cursor-pointer',
                     isActive
-                      ? 'border-l-[3px] border-l-[#1c1b19] bg-[#efe9de]'
-                      : 'border-l-[3px] border-l-transparent bg-transparent hover:bg-[#efe9de]/45'
+                      ? 'border-l-[#56E0E8] bg-white/[0.11]'
+                      : 'border-l-transparent bg-transparent hover:bg-white/[0.05]'
                   )}
                 >
                   <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          'rounded px-1.5 py-0.5 font-mono text-[10px] font-bold',
-                          isActive
-                            ? 'bg-[#1c1b19] text-[#fbf9f5]'
-                            : 'bg-[#efe9de] text-[#1c1b19]'
+                          'font-mono text-[11px] font-bold tracking-wide',
+                          isActive ? 'text-[#56E0E8]' : 'text-sky-200/80'
                         )}
                       >
                         {ps.id}
                       </span>
                       {isSelected && (
-                        <Badge
-                          variant="success"
-                          dot
-                          className="px-1.5 py-0 text-[10px]"
-                        >
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
+                          <Check className="h-2.5 w-2.5" strokeWidth={3} />
                           Selected
-                        </Badge>
+                        </span>
                       )}
                     </div>
 
-                    <p className="truncate text-sm font-semibold text-[#1c1b19]">
+                    <p className="truncate text-sm font-semibold text-white">
                       {ps.title}
                     </p>
 
-                    <p className="text-[11px] text-[#6f695e]">
+                    <p className="text-[11px] text-sky-100/55">
                       {ps.category} • {ps.difficulty}
                     </p>
                   </div>
@@ -191,8 +182,8 @@ function ProblemStatementContent() {
                     className={cn(
                       'h-4 w-4 shrink-0 transition-transform',
                       isActive
-                        ? 'translate-x-0.5 text-[#1c1b19]'
-                        : 'text-[#8c8577] group-hover:text-[#1c1b19]'
+                        ? 'translate-x-0.5 text-[#56E0E8]'
+                        : 'text-sky-200/40 group-hover:text-white'
                     )}
                     aria-hidden="true"
                   />
@@ -201,221 +192,233 @@ function ProblemStatementContent() {
             })}
           </nav>
 
-          {/* Next Panel Button in Left Navbar after PS is confirmed */}
+          {/* Bottom Next Panel Action After Locking */}
           {isTeamLocked && (
-            <div className="shrink-0 border-t border-[#dfd7c8] bg-[#efe9de]/60 p-4">
-              <div className="mb-2.5 flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#2f4f3b]">
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  Confirmed: {selectedProblemStatement.psId}
+            <div className="shrink-0 border-t border-white/10 bg-[#050E26]/70 p-5 backdrop-blur-sm">
+              <div className="mb-3 flex items-center gap-2 text-xs text-emerald-300">
+                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="font-medium">
+                  Confirmed:{' '}
+                  <strong className="font-mono text-white">
+                    {selectedProblemStatement.psId}
+                  </strong>
                 </span>
               </div>
-              <Button
-                variant="primary"
-                size="md"
-                fullWidth
-                rightIcon={ArrowRight}
+              <button
+                type="button"
                 onClick={() => navigate('/team/exam')}
+                style={{
+                  backgroundImage: 'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
+                  boxShadow:
+                    'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.65)',
+                }}
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
               >
-                Next: Exam Workspace
-              </Button>
+                <span>Next: Exam Workspace</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           )}
         </aside>
 
-        {/* RIGHT PANEL — Statement Content (visible ONLY after clicking a PS) */}
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto px-5 py-6 sm:px-8 lg:px-10">
+        {/* RIGHT — Crisp Open White Statement Pane */}
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
           {!activePs ? (
-            <div className="liquid-glass flex flex-1 flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d5cbb9] bg-[#efe9de] text-[#1c1b19]">
+            <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#146EF5]">
                 <MousePointerClick className="h-6 w-6" aria-hidden="true" />
               </span>
-              <h1 className="mt-4 font-display text-xl font-bold text-[#1c1b19]">
+              <h1 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#0F172A]">
                 Select a Problem Statement
               </h1>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-[#6f695e]">
-                Choose any Problem Statement from the left menu to read its full
-                description, requirements, expected solution, and evaluation
-                criteria.
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
+                Choose any Problem Statement from the left rail to read the full
+                challenge brief, technical requirements, and evaluation criteria.
               </p>
               {isTeamLocked && (
-                <Button
-                  variant="primary"
-                  size="md"
-                  rightIcon={ArrowRight}
-                  className="mt-6"
+                <button
+                  type="button"
                   onClick={() => navigate('/team/exam')}
+                  style={{
+                    backgroundImage: 'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
+                  }}
+                  className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white shadow-sm hover:brightness-110 cursor-pointer"
                 >
-                  Proceed to Exam Workspace
-                </Button>
+                  <span>Proceed to Exam Workspace</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
               )}
             </div>
           ) : (
-            <article
-              aria-label={`${activePs.id} full problem statement`}
-              className="liquid-glass-strong flex w-full flex-col overflow-hidden rounded-2xl"
-            >
-              {/* Statement Header */}
-              <div className="border-b border-[#dfd7c8] bg-[#efe9de]/55 px-6 py-5 sm:px-8">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-[#1c1b19] px-2.5 py-1 font-mono text-xs font-bold text-[#fbf9f5]">
-                      {activePs.id}
-                    </span>
-                    <Badge variant="neutral">{activePs.category}</Badge>
-                    <Badge
-                      variant={
-                        DIFFICULTY_BADGE[activePs.difficulty] || 'neutral'
-                      }
-                    >
-                      {activePs.difficulty}
-                    </Badge>
-                  </div>
+            <>
+              <div className="flex-1 overflow-y-auto px-7 py-10 sm:px-12 lg:px-16 lg:py-12">
+                <article
+                  aria-label={`${activePs.id} full problem statement`}
+                  className="mx-auto max-w-3xl space-y-10"
+                >
+                  {/* Header */}
+                  <header className="border-b border-slate-200 pb-8">
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <span className="font-mono font-bold uppercase tracking-wider text-[#146EF5]">
+                        {activePs.id}
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="font-medium text-[#475569]">
+                        {activePs.category}
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="font-medium text-[#475569]">
+                        {activePs.difficulty}
+                      </span>
+                      {isActiveSelectedByTeam && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                          <CheckCircle2 className="h-3 w-3" />
+                          Selected &amp; Locked
+                        </span>
+                      )}
+                    </div>
 
-                  {isActiveSelectedByTeam && (
-                    <Badge variant="success" dot>
-                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                      Selected &amp; Locked
-                    </Badge>
-                  )}
-                </div>
+                    <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-[34px]">
+                      {activePs.title}
+                    </h1>
+                  </header>
 
-                <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#1c1b19] sm:text-3xl">
-                  {activePs.title}
-                </h1>
-              </div>
-
-              {/* Statement Body */}
-              <div className="space-y-6 px-6 py-6 sm:px-8">
-                <section>
-                  <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8c6d46]">
-                    <FileText className="h-4 w-4" aria-hidden="true" />
-                    Problem Description
-                  </h2>
-                  <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-[#4a463f]">
-                    {activePs.fullDescription || activePs.shortDescription}
-                  </p>
-                </section>
-
-                {activePs.expectedSolution && (
-                  <section className="border-t border-[#e6dfd1] pt-5">
-                    <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8c6d46]">
-                      <Target className="h-4 w-4" aria-hidden="true" />
-                      Expected Solution
+                  {/* Description */}
+                  <section className="space-y-3">
+                    <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                      01 • Problem Description
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#4a463f]">
-                      {activePs.expectedSolution}
+                    <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#334155]">
+                      {activePs.fullDescription || activePs.shortDescription}
                     </p>
                   </section>
-                )}
 
-                {Array.isArray(activePs.technicalRequirements) &&
-                  activePs.technicalRequirements.length > 0 && (
-                    <section className="border-t border-[#e6dfd1] pt-5">
-                      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8c6d46]">
-                        <ListChecks className="h-4 w-4" aria-hidden="true" />
-                        Technical Requirements
+                  {/* Expected Solution */}
+                  {activePs.expectedSolution && (
+                    <section className="space-y-3 border-t border-slate-200 pt-8">
+                      <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                        02 • Expected Solution
                       </h2>
-                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                        {activePs.technicalRequirements.map((req, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2.5 rounded-xl border border-[#e6dfd1] bg-[#efe9de]/45 px-3.5 py-2.5 text-xs leading-relaxed text-[#4a463f]"
-                          >
-                            <span className="mt-0.5 font-mono text-[10px] font-bold text-[#1c1b19]">
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
-                            <span>{req}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <p className="text-[15px] leading-relaxed text-[#334155]">
+                        {activePs.expectedSolution}
+                      </p>
                     </section>
                   )}
 
-                {Array.isArray(activePs.evaluationCriteria) &&
-                  activePs.evaluationCriteria.length > 0 && (
-                    <section className="border-t border-[#e6dfd1] pt-5">
-                      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8c6d46]">
-                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                        Evaluation Criteria
-                      </h2>
-                      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                        {activePs.evaluationCriteria.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="rounded-xl border border-[#e6dfd1] bg-[#fbf9f5] px-3.5 py-2.5 text-xs text-[#4a463f]"
-                          >
-                            {typeof item === 'string'
-                              ? item
-                              : `${item.label || item.name || 'Criterion'}${
-                                  item.weight ? ` — ${item.weight}` : ''
-                                }`}
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  )}
+                  {/* Technical Requirements */}
+                  {Array.isArray(activePs.technicalRequirements) &&
+                    activePs.technicalRequirements.length > 0 && (
+                      <section className="space-y-4 border-t border-slate-200 pt-8">
+                        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                          03 • Technical Requirements
+                        </h2>
+                        <ol className="space-y-3 text-sm leading-relaxed text-[#334155]">
+                          {activePs.technicalRequirements.map((req, idx) => (
+                            <li key={idx} className="flex items-start gap-3.5">
+                              <span className="mt-0.5 font-mono text-xs font-bold text-[#146EF5]">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <span>{req}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </section>
+                    )}
+
+                  {/* Evaluation Criteria */}
+                  {Array.isArray(activePs.evaluationCriteria) &&
+                    activePs.evaluationCriteria.length > 0 && (
+                      <section className="space-y-4 border-t border-slate-200 pt-8">
+                        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                          04 • Evaluation Criteria
+                        </h2>
+                        <ul className="divide-y divide-slate-200 border-y border-slate-200 text-sm text-[#334155]">
+                          {activePs.evaluationCriteria.map((item, idx) => (
+                            <li key={idx} className="flex items-center gap-3 py-3">
+                              <Cpu className="h-3.5 w-3.5 shrink-0 text-[#146EF5]" aria-hidden="true" />
+                              <span>
+                                {typeof item === 'string'
+                                  ? item
+                                  : `${item.label || item.name || 'Criterion'}${
+                                      item.weight ? ` — ${item.weight}` : ''
+                                    }`}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+                </article>
               </div>
 
-              {/* Sticky Bottom Confirmation Action Bar */}
-              <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-4 border-t border-[#dfd7c8] bg-[#efe9de]/95 px-6 py-4 backdrop-blur-md sm:px-8">
-                <div className="flex items-center gap-2 text-xs text-[#544f46]">
-                  {isTeamLocked ? (
-                    <>
-                      <Lock
-                        className="h-4 w-4 text-[#2f4f3b]"
-                        aria-hidden="true"
-                      />
+              {/* Sticky Bottom Confirmation Bar */}
+              <footer className="shrink-0 border-t border-slate-200 bg-[#F8FAFC] px-7 py-4 sm:px-12 lg:px-16">
+                <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 text-sm text-[#475569]">
+                    {isTeamLocked ? (
+                      <>
+                        <Lock className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                        <span>
+                          Confirmed{' '}
+                          <strong className="font-mono text-[#0F172A]">
+                            {selectedProblemStatement.psId}
+                          </strong>{' '}
+                          for{' '}
+                          <strong className="font-mono text-[#0F172A]">
+                            {team.teamId}
+                          </strong>
+                          .
+                        </span>
+                      </>
+                    ) : (
                       <span>
-                        Confirmed{' '}
-                        <strong className="font-mono text-[#1c1b19]">
-                          {selectedProblemStatement.psId}
+                        Lock{' '}
+                        <strong className="font-mono text-[#0F172A]">
+                          {activePs.id}
                         </strong>{' '}
-                        for{' '}
-                        <strong className="font-mono text-[#1c1b19]">
+                        for team{' '}
+                        <strong className="font-mono text-[#0F172A]">
                           {team.teamId}
                         </strong>
-                        . Selection is locked.
+                        .
                       </span>
-                    </>
-                  ) : (
-                    <span>
-                      Click confirm to lock{' '}
-                      <strong className="font-mono text-[#1c1b19]">
-                        {activePs.id}
-                      </strong>{' '}
-                      for team{' '}
-                      <strong className="font-mono text-[#1c1b19]">
-                        {team.teamId}
-                      </strong>
-                      .
-                    </span>
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                <div className="flex items-center gap-3">
                   {isTeamLocked ? (
-                    <Button
-                      variant="primary"
-                      size="md"
-                      rightIcon={ArrowRight}
+                    <button
+                      type="button"
                       onClick={() => navigate('/team/exam')}
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
+                        boxShadow:
+                          'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.55)',
+                      }}
+                      className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
                     >
-                      Proceed to Exam Workspace
-                    </Button>
+                      <span>Proceed to Exam Workspace</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
                   ) : (
-                    <Button
-                      variant="primary"
-                      size="md"
-                      leftIcon={CheckCircle2}
+                    <button
+                      type="button"
                       onClick={() => handleStartSelection(activePs)}
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
+                        boxShadow:
+                          'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.55)',
+                      }}
+                      className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
                     >
-                      Confirm &amp; Lock {activePs.id}
-                    </Button>
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                      <span>Confirm &amp; Lock {activePs.id}</span>
+                    </button>
                   )}
                 </div>
-              </div>
-            </article>
+              </footer>
+            </>
           )}
         </main>
       </div>

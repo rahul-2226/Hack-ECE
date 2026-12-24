@@ -59,13 +59,13 @@ export const Input = React.forwardRef(function Input(
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy}
           className={cn(
-            'w-full h-10 rounded-lg border bg-[#fdfcfa] px-3.5 text-sm text-[#1c1b19] placeholder:text-[#8c8577]',
+            'w-full h-10 rounded-[10px] border bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8]',
             'transition-colors duration-150',
-            'focus:outline-none focus:ring-2 focus:ring-[#1c1b19]/15 focus:border-[#1c1b19] focus:bg-white',
-            'disabled:bg-[#efe9de] disabled:text-[#7c7568] disabled:cursor-not-allowed',
+            'focus:outline-none focus:ring-2 focus:ring-[#146EF5]/20 focus:border-[#146EF5] focus:bg-white',
+            'disabled:bg-[#F1F5FB] disabled:text-[#64748B] disabled:cursor-not-allowed',
             error
-              ? 'border-[#9b3d30] focus:border-[#9b3d30] focus:ring-[#9b3d30]/15'
-              : 'border-[#d5cbb9] hover:border-[#b9ac96]',
+              ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
+              : 'border-slate-200 hover:border-slate-300',
             LeftIcon && 'pl-9',
             rightElement && 'pr-10',
             className

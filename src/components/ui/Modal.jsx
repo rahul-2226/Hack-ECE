@@ -57,7 +57,7 @@ export function Modal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1c1b19]/45 backdrop-blur-sm transition-opacity duration-200"
+        className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm transition-opacity duration-200"
         onClick={closeOnBackdrop ? onClose : undefined}
         aria-hidden="true"
       />

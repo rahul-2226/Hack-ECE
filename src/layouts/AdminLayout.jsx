@@ -9,7 +9,7 @@ export function AdminLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-transparent text-[#04182e]">
+    <div className="flex min-h-screen bg-white text-[#0F172A]">
       <AdminSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -22,7 +22,7 @@ export function AdminLayout({ children }) {
           {children}
         </main>
 
-        <footer className="liquid-glass-subtle border-t border-white/70">
+        <footer className="border-t border-slate-200 bg-[#F8FAFC]">
           <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-2 px-5 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-8 lg:px-10">
             <span>CircuitForge ECE Hackathon • Organizer Console</span>
             <span>

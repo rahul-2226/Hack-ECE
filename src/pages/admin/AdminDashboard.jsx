@@ -62,11 +62,11 @@ export function AdminDashboard() {
       {/* Welcome Banner */}
       <BeamBorder
         size="md"
-        colorVariant="mono"
+        colorVariant="ocean"
         theme="light"
         borderRadius={16}
-        duration={5.5}
-        strength={0.65}
+        duration={4.5}
+        strength={0.75}
         beamWidth={1.5}
       >
         <section className="liquid-glass-strong flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">

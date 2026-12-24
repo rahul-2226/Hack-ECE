@@ -7,13 +7,13 @@ import { cn } from '../../utilities/cn';
  * Each tone provides a deep base (`a`), mid blend (`b`), frosted highlight (`c`), and halo glow (`g`).
  */
 export const MIST_TONES = {
-  blue: { a: '#1c1b19', b: '#3b3732', c: '#d8cfc0', g: '#eae3d6' },
-  cyan: { a: '#4d3b27', b: '#785d3d', c: '#e3d3bc', g: '#f2e8d9' },
-  emerald: { a: '#24362a', b: '#3e5c47', c: '#c4d6c8', g: '#e0ebe2' },
-  amber: { a: '#543c22', b: '#8c6639', c: '#e7d2b5', g: '#f4e7d3' },
-  teal: { a: '#2a3836', b: '#455e5a', c: '#c3d4d1', g: '#dde8e6' },
-  rose: { a: '#4c2a26', b: '#7a453e', c: '#e3c3be', g: '#f2dfdc' },
-  navy: { a: '#181715', b: '#2f2d29', c: '#cfc7b9', g: '#e7e1d6' },
+  blue: { a: '#08207C', b: '#1470F8', c: '#93C5FD', g: '#BFDBFE' },
+  cyan: { a: '#0B3E78', b: '#0E78C8', c: '#99F4EE', g: '#CCF9F5' },
+  emerald: { a: '#065F46', b: '#059669', c: '#A7F3D0', g: '#D1FAE5' },
+  amber: { a: '#78350F', b: '#D97706', c: '#FDE68A', g: '#FEF3C7' },
+  teal: { a: '#0F4C5C', b: '#0D9488', c: '#99F6E4', g: '#CCFBF1' },
+  rose: { a: '#881337', b: '#E11D48', c: '#FECDD3', g: '#FFE4E6' },
+  navy: { a: '#0F172A', b: '#1E293B', c: '#94A3B8', g: '#CBD5E1' },
 };
 
 const DEFAULT_PEOPLE = [

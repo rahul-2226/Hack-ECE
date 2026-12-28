@@ -76,8 +76,12 @@ export function ExamViewerPanel({ round, allRounds, transitionNotice }) {
     round?.windowState === 'LOCKED' ||
     round?.windowState === 'UPCOMING' ||
     round?.windowState === 'DISABLED';
-  const useExternalOnly = round?.embedMode === 'external_only';
   const isExternalExam = Boolean(round?.isExternalExam || round?.number === 1);
+  const isSubmittedLocked = Boolean(round?.submission);
+  const useExternalOnly =
+    round?.embedMode === 'external_only' ||
+    isExternalExam ||
+    Boolean(round?.activityUrl?.toLowerCase().includes('compcarta.com'));
 
   useEffect(() => {
     if (!round?.id || !hasUrl || !isActive || useExternalOnly) {
@@ -116,7 +120,14 @@ export function ExamViewerPanel({ round, allRounds, transitionNotice }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          {hasUrl && isActive && (
+          {isSubmittedLocked && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              Read-Only
+            </span>
+          )}
+
+          {hasUrl && isActive && !isSubmittedLocked && (
             <a
               href={round.activityUrl}
               target="_blank"
@@ -134,7 +145,7 @@ export function ExamViewerPanel({ round, allRounds, transitionNotice }) {
             </a>
           )}
 
-          {hasUrl && isActive && (
+          {hasUrl && isActive && !isSubmittedLocked && (
             <Button
               variant="outline"
               size="sm"
@@ -146,10 +157,23 @@ export function ExamViewerPanel({ round, allRounds, transitionNotice }) {
             </Button>
           )}
 
-          {!isExternalExam && isActive && (
-            <Link to={`/team/rounds/${round.number}/submit`}>
-              <Button variant="primary" size="sm" leftIcon={Send} className="h-7 px-2.5 text-[11px]">
-                {round.submission ? 'View / Resubmit' : `Submit Round ${round.number}`}
+          {isActive && (
+            <Link
+              to={
+                isSubmittedLocked
+                  ? `/team/rounds/${round.number}/submit/success`
+                  : `/team/rounds/${round.number}/submit`
+              }
+            >
+              <Button
+                variant={isSubmittedLocked ? 'outline' : 'primary'}
+                size="sm"
+                leftIcon={isSubmittedLocked ? Lock : Send}
+                className="h-7 px-2.5 text-[11px]"
+              >
+                {isSubmittedLocked
+                  ? 'View Receipt'
+                  : `Submit Round ${round.number}`}
               </Button>
             </Link>
           )}
@@ -196,41 +220,145 @@ export function ExamViewerPanel({ round, allRounds, transitionNotice }) {
           </div>
         )}
 
-        {isActive && hasUrl && (
+        {isActive && isSubmittedLocked && (
+          <div className="flex h-full flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
+            <div className="max-w-lg space-y-5">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-700">
+                <Lock className="h-6 w-6" aria-hidden="true" />
+              </div>
+
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700">
+                  Submitted • Read-Only Mode
+                </p>
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0F172A]">
+                  Round {round.number} Locked After Submission
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  Your submission has been recorded and editing controls for this
+                  round are locked in the portal.
+                </p>
+              </div>
+
+              <div className="grid gap-3 border-y border-slate-200 py-4 text-left text-xs sm:grid-cols-2">
+                <div>
+                  <p className="font-semibold uppercase tracking-wider text-[#64748B]">
+                    Submission ID
+                  </p>
+                  <p className="mt-0.5 font-mono font-bold text-[#0F172A]">
+                    {round.submission?.submissionId || '—'}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold uppercase tracking-wider text-[#64748B]">
+                    Recorded Timestamp
+                  </p>
+                  <p className="mt-0.5 font-mono font-bold text-[#0F172A]">
+                    {round.submission?.formattedTimestamp || '—'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link to={`/team/rounds/${round.number}/submit/success`}>
+                  <Button variant="primary" size="md">
+                    View Submission Receipt
+                  </Button>
+                </Link>
+                <Link to="/team/submissions">
+                  <Button variant="outline" size="md">
+                    Submission History
+                  </Button>
+                </Link>
+              </div>
+
+              {hasUrl && (
+                <p className="text-[11px] leading-relaxed text-[#64748B]">
+                  Note: Portal editing is locked here. Locking the external{' '}
+                  <strong>{round.platformLabel || 'EDA Cloud'}</strong> workspace
+                  itself into read-only mode requires server-side API integration
+                  from the external provider.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {isActive && !isSubmittedLocked && hasUrl && (
           <>
             {useExternalOnly || iframeState === 'blocked' ? (
-              <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-                <AlertTriangle className="h-8 w-8 text-amber-600" />
-                <h2 className="mt-3 font-display text-base font-bold text-[#04182e]">
-                  {useExternalOnly
-                    ? 'External Examination Website'
-                    : 'Iframe Embedding Blocked by External Website'}
-                </h2>
-                <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-600">
-                  {useExternalOnly
-                    ? 'This round is configured for external browser tab launch.'
-                    : 'This external site enforces X-Frame-Options or Content-Security-Policy restrictions that block embedding. Open it in a new browser tab while keeping your Problem Statement visible here.'}
-                </p>
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                  <a
-                    href={round.activityUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="primaryCyan" size="md" rightIcon={ExternalLink}>
-                      Open Exam Website in New Tab
-                    </Button>
-                  </a>
-                  {!useExternalOnly && (
-                    <Button
-                      variant="outline"
-                      size="md"
-                      leftIcon={RefreshCw}
-                      onClick={() => setIframeAttempt((n) => n + 1)}
-                    >
-                      Retry Embed
-                    </Button>
+              <div className="flex h-full flex-col items-center justify-center px-6 py-12 text-center sm:px-10">
+                <div className="max-w-lg space-y-6">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#257BFF] to-[#0D63F3] text-white shadow-md">
+                    <ExternalLink className="h-6 w-6" aria-hidden="true" />
+                  </div>
+
+                  <div>
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#146EF5]">
+                      {round.platformLabel || `Round ${round.number} Platform`}
+                    </p>
+                    <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0F172A]">
+                      {round.title}
+                    </h2>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                      Launch {round.platformLabel || 'the examination platform'} in its own browser tab so your login session and cookies stay signed in smoothly. Keep this tab open for your Problem Statement and countdown timer.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-center gap-6 border-y border-slate-200 py-4 text-left text-xs">
+                    <div>
+                      <p className="font-semibold uppercase tracking-wider text-[#64748B]">
+                        Ends At
+                      </p>
+                      <p className="mt-0.5 font-mono font-bold text-[#0F172A]">
+                        {formatScheduleTime(round.endsAt)}
+                      </p>
+                    </div>
+                    <span className="h-8 w-px bg-slate-200" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold uppercase tracking-wider text-[#64748B]">
+                        Time Remaining
+                      </p>
+                      <p className="mt-0.5 font-mono font-bold tabular-nums text-[#146EF5]">
+                        {formatCountdownDuration(round.remainingMs).formatted}
+                      </p>
+                    </div>
+                  </div>
+
+                  {Array.isArray(round.instructions) && round.instructions.length > 0 && (
+                    <ul className="space-y-2 text-left text-xs leading-relaxed text-[#475569]">
+                      {round.instructions.map((inst, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-0.5 font-mono text-[11px] font-bold text-[#146EF5]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{inst}</span>
+                        </li>
+                      ))}
+                    </ul>
                   )}
+
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <a
+                      href={round.activityUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="primary" size="lg" rightIcon={ExternalLink}>
+                        Launch {round.platformLabel || 'Exam Website'}
+                      </Button>
+                    </a>
+                    {!useExternalOnly && (
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        leftIcon={RefreshCw}
+                        onClick={() => setIframeAttempt((n) => n + 1)}
+                      >
+                        Retry Embed
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </div>
             ) : (

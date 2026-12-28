@@ -19,7 +19,7 @@ export const MOCK_ROUNDS = [
     title: 'EDA Examination',
     platformLabel: 'CompCarta EDA Cloud',
     isExternalExam: true,
-    embedMode: 'iframe', // 'iframe' | 'external_only'
+    embedMode: 'external_only', // External site requires first-party browser tab for login cookies
     shortDescription:
       'Complete the online Electronic Design Automation (EDA) examination on CompCarta EDA Cloud.',
     detailedDescription:

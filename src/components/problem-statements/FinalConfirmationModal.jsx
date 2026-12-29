@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { AlertTriangle, CheckCircle2, Lock } from 'lucide-react';
 import { Badge, Button, Modal } from '../ui';
 
@@ -70,9 +70,10 @@ export function FinalConfirmationModal({
               aria-hidden="true"
             />
             <p className="text-sm leading-relaxed text-amber-950">
-              Are you absolutely sure? Once your team confirms this Problem
-              Statement, your selection will be locked and cannot be changed
-              through the participant portal.
+              Are you absolutely sure? Once confirmed, your team cannot change
+              this Problem Statement from the participant portal. Only an
+              organizer/admin can unlock your selection to give your team
+              another chance.
             </p>
           </div>
 
@@ -106,12 +107,9 @@ export function FinalConfirmationModal({
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-slate-500">
-                Category &amp; Level
+                Category
               </span>
-              <div className="flex items-center gap-1.5">
-                <Badge variant="neutral">{ps.category}</Badge>
-                <Badge variant="primary">{ps.difficulty}</Badge>
-              </div>
+              <Badge variant="neutral">{ps.category}</Badge>
             </div>
           </div>
         </div>

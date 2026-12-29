@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Compass,
   Eye,
@@ -16,7 +16,7 @@ import {
 } from '../../components/admin';
 import { Badge, Button, Input, Modal } from '../../components/ui';
 import { useAdmin } from '../../context/AdminContext';
-import { PS_CATEGORIES, PS_DIFFICULTIES } from '../../data/mockProblemStatements';
+import { PS_CATEGORIES } from '../../data/mockProblemStatements';
 import { generateNextPsId } from '../../utils/adminUtils';
 
 const EMPTY_PS = {
@@ -26,7 +26,6 @@ const EMPTY_PS = {
   fullDescription: '',
   expectedSolution: '',
   category: PS_CATEGORIES[0],
-  difficulty: PS_DIFFICULTIES[1],
   technicalRequirements: '',
   evaluationCriteria: '',
   enabled: true,
@@ -45,7 +44,6 @@ export function PSManagement() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
-  const [difficultyFilter, setDifficultyFilter] = useState('ALL');
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingPs, setEditingPs] = useState(null);
@@ -65,11 +63,9 @@ export function PSManagement() {
       }
       if (categoryFilter !== 'ALL' && ps.category !== categoryFilter)
         return false;
-      if (difficultyFilter !== 'ALL' && ps.difficulty !== difficultyFilter)
-        return false;
       return true;
     });
-  }, [problemStatements, searchQuery, categoryFilter, difficultyFilter]);
+  }, [problemStatements, searchQuery, categoryFilter]);
 
   const openCreate = () => {
     setEditingPs(null);
@@ -91,7 +87,6 @@ export function PSManagement() {
       fullDescription: ps.fullDescription,
       expectedSolution: ps.expectedSolution,
       category: ps.category,
-      difficulty: ps.difficulty,
       technicalRequirements: (ps.technicalRequirements || []).join('\n'),
       evaluationCriteria: (ps.evaluationCriteria || []).join('\n'),
       enabled: ps.enabled !== false,
@@ -133,7 +128,6 @@ export function PSManagement() {
           fullDescription: formValues.fullDescription.trim(),
           expectedSolution: formValues.expectedSolution.trim(),
           category: formValues.category,
-          difficulty: formValues.difficulty,
           technicalRequirements: techReqs,
           evaluationCriteria: evalCriteria,
           enabled: formValues.enabled,
@@ -155,7 +149,6 @@ export function PSManagement() {
     { key: 'id', label: 'PS ID' },
     { key: 'title', label: 'Title & Summary' },
     { key: 'category', label: 'Category' },
-    { key: 'difficulty', label: 'Difficulty' },
     { key: 'enabled', label: 'Availability' },
     { key: 'actions', label: 'Actions', align: 'right' },
   ];
@@ -184,7 +177,7 @@ export function PSManagement() {
 
       <section className="rounded-2xl liquid-glass p-5 shadow-xs">
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-8">
             <Input
               label="Search PS"
               placeholder="Search by PS ID or title..."
@@ -193,7 +186,7 @@ export function PSManagement() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <div className="lg:col-span-3 space-y-1.5">
+          <div className="lg:col-span-4 space-y-1.5">
             <label className="block text-sm font-medium text-[#04182e]">
               Category
             </label>
@@ -206,23 +199,6 @@ export function PSManagement() {
               {PS_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="lg:col-span-3 space-y-1.5">
-            <label className="block text-sm font-medium text-[#04182e]">
-              Difficulty
-            </label>
-            <select
-              value={difficultyFilter}
-              onChange={(e) => setDifficultyFilter(e.target.value)}
-              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#04182e] focus:border-[#0e61ba] focus:outline-none focus:ring-2 focus:ring-[#0e61ba]/20"
-            >
-              <option value="ALL">All Difficulties</option>
-              {PS_DIFFICULTIES.map((d) => (
-                <option key={d} value={d}>
-                  {d}
                 </option>
               ))}
             </select>
@@ -250,9 +226,6 @@ export function PSManagement() {
               </td>
               <td className="whitespace-nowrap px-5 py-4">
                 <Badge variant="neutral">{ps.category}</Badge>
-              </td>
-              <td className="whitespace-nowrap px-5 py-4">
-                <Badge variant="cyan">{ps.difficulty}</Badge>
               </td>
               <td className="whitespace-nowrap px-5 py-4">
                 <button
@@ -329,7 +302,7 @@ export function PSManagement() {
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Input
             label="PS ID"
             value={formValues.id}
@@ -353,24 +326,6 @@ export function PSManagement() {
               {PS_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-1.5">
-            <label className="block text-sm font-medium text-[#04182e]">
-              Difficulty
-            </label>
-            <select
-              value={formValues.difficulty}
-              onChange={(e) =>
-                setFormValues((p) => ({ ...p, difficulty: e.target.value }))
-              }
-              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-[#04182e]"
-            >
-              {PS_DIFFICULTIES.map((d) => (
-                <option key={d} value={d}>
-                  {d}
                 </option>
               ))}
             </select>
@@ -469,7 +424,6 @@ export function PSManagement() {
           <div className="space-y-4 text-xs leading-relaxed">
             <div className="flex flex-wrap gap-2">
               <Badge variant="neutral">{detailsPs.category}</Badge>
-              <Badge variant="cyan">{detailsPs.difficulty}</Badge>
               <Badge variant={detailsPs.enabled !== false ? 'success' : 'danger'}>
                 {detailsPs.enabled !== false ? 'Enabled' : 'Disabled'}
               </Badge>

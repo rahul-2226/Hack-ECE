@@ -1,7 +1,7 @@
-﻿import React, { useMemo, useState } from 'react';
-import { Eye, MonitorCheck, Search, ShieldAlert } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Eye, MonitorCheck, Search, Unlock } from 'lucide-react';
 import { AdminLayout } from '../../layouts/AdminLayout';
-import { AdminDataTable } from '../../components/admin';
+import { AdminConfirmationModal, AdminDataTable } from '../../components/admin';
 import { SubmissionReceipt } from '../../components/submissions';
 import { Badge, Button, Input, Modal } from '../../components/ui';
 import { useAdmin } from '../../context/AdminContext';
@@ -17,13 +17,14 @@ const STATUS_BADGE = {
  * Organizer Submission Monitoring page at /admin/submissions.
  */
 export function SubmissionMonitoring() {
-  const { submissionRows } = useAdmin();
+  const { submissionRows, unlockTeamSubmission } = useAdmin();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [roundFilter, setRoundFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [sortOrder, setSortOrder] = useState('newest');
   const [selectedRow, setSelectedRow] = useState(null);
+  const [unlockingRow, setUnlockingRow] = useState(null);
 
   const filteredRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -171,26 +172,31 @@ export function SubmissionMonitoring() {
               </Badge>
             </td>
             <td className="whitespace-nowrap px-5 py-4 text-right">
-              <Button
-                variant="outline"
-                size="sm"
-                leftIcon={Eye}
-                onClick={() => setSelectedRow(row)}
-              >
-                View Details
-              </Button>
+              <div className="inline-flex items-center gap-1.5">
+                {row.isRecorded && (
+                  <button
+                    type="button"
+                    onClick={() => setUnlockingRow(row)}
+                    title={`Unlock Round ${row.roundNumber} for ${row.teamId} to allow re-upload`}
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100 cursor-pointer"
+                  >
+                    <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Unlock
+                  </button>
+                )}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  leftIcon={Eye}
+                  onClick={() => setSelectedRow(row)}
+                >
+                  View Details
+                </Button>
+              </div>
             </td>
           </tr>
         )}
       />
-
-      <div className="flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-xs text-slate-500">
-        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#0e61ba]" />
-        <span>
-          Frontend prototype notice: Uploaded file names and sizes reflect
-          metadata staged in browser storage only; files are not stored remotely.
-        </span>
-      </div>
 
       <Modal
         isOpen={Boolean(selectedRow)}
@@ -203,13 +209,46 @@ export function SubmissionMonitoring() {
         }
         size="lg"
         footer={
-          <Button variant="primary" onClick={() => setSelectedRow(null)}>
-            Close
-          </Button>
+          <div className="flex w-full items-center justify-between gap-2">
+            <div>
+              {selectedRow?.isRecorded && (
+                <Button
+                  variant="outline"
+                  leftIcon={Unlock}
+                  onClick={() => {
+                    setUnlockingRow(selectedRow);
+                    setSelectedRow(null);
+                  }}
+                >
+                  Unlock Round {selectedRow.roundNumber} for Re-upload
+                </Button>
+              )}
+            </div>
+            <Button variant="primary" onClick={() => setSelectedRow(null)}>
+              Close
+            </Button>
+          </div>
         }
       >
         <SubmissionReceipt record={selectedRow} />
       </Modal>
+
+      <AdminConfirmationModal
+        isOpen={Boolean(unlockingRow)}
+        onClose={() => setUnlockingRow(null)}
+        onConfirm={() => {
+          unlockTeamSubmission(unlockingRow.teamId, unlockingRow.roundId);
+          setUnlockingRow(null);
+        }}
+        title="Unlock Round Submission"
+        confirmLabel="Unlock & Give Access"
+        variant="primary"
+        message={
+          unlockingRow
+            ? `Unlock Round ${unlockingRow.roundNumber} submission for ${unlockingRow.teamId} (${unlockingRow.teamName || unlockingRow.teamId})? This clears their current Read-Only lock and allows the team to upload and submit a new file.`
+            : ''
+        }
+      />
     </AdminLayout>
   );
 }

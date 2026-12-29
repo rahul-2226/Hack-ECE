@@ -2,6 +2,68 @@ import { MOCK_TEAM_WORKSPACES } from '../data/mockDashboard.js';
 import { createClientDemoTimestamp } from './timestampUtils.js';
 
 const SUBMISSIONS_STORAGE_KEY = 'ece_hackathon_demo_submissions_v1';
+const ADMIN_UNLOCKS_STORAGE_KEY = 'ece_hackathon_demo_round_unlocks_v1';
+
+// In-memory Blob URLs for the active browser session (handles large files > 1.5 MB)
+const sessionFilePreviewUrls = new Map();
+
+export function getOrCreateSessionPreviewUrl(fileKey, file) {
+  if (!file) return null;
+  if (sessionFilePreviewUrls.has(fileKey)) {
+    return sessionFilePreviewUrls.get(fileKey);
+  }
+  try {
+    const url = URL.createObjectURL(file);
+    sessionFilePreviewUrls.set(fileKey, url);
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+export function readFileAsDataUrl(file, maxBytes = 1.5 * 1024 * 1024) {
+  return new Promise((resolve) => {
+    if (!file || file.size > maxBytes) {
+      resolve(null);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+function readAdminUnlocksMap() {
+  try {
+    const raw = window.localStorage.getItem(ADMIN_UNLOCKS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function setAdminUnlockEntry(teamId, roundId, unlocked) {
+  try {
+    const map = readAdminUnlocksMap();
+    const key = `${teamId}::${roundId}`;
+    if (unlocked) {
+      map[key] = true;
+    } else {
+      delete map[key];
+    }
+    window.localStorage.setItem(ADMIN_UNLOCKS_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+function isRoundAdminUnlocked(teamId, roundId) {
+  const map = readAdminUnlocksMap();
+  return Boolean(map[`${teamId}::${roundId}`]);
+}
 
 /**
  * Formats file byte size into a human-readable string (e.g. "420.5 KB", "2.14 MB").
@@ -92,14 +154,24 @@ export function isValidHttpUrl(value) {
  *
  * @param {File[]} files
  */
-export function extractFilesMetadata(files) {
-  return (files || []).map((file) => ({
-    name: file.name,
-    size: file.size,
-    formattedSize: formatFileSize(file.size),
-    extension: getFileExtension(file.name),
-    type: file.type || 'application/octet-stream',
-  }));
+export function extractFilesMetadata(files, previewMap = {}) {
+  return (files || []).map((file) => {
+    const key = `${file.name}::${file.size}`;
+    return {
+      name: file.name,
+      size: file.size,
+      formattedSize: formatFileSize(file.size),
+      extension: getFileExtension(file.name),
+      type: file.type || 'application/octet-stream',
+      previewUrl: previewMap[key] || null,
+      sessionPreviewKey: key,
+    };
+  });
+}
+
+export function getSessionPreviewUrlByKey(sessionPreviewKey) {
+  if (!sessionPreviewKey) return null;
+  return sessionFilePreviewUrls.get(sessionPreviewKey) || null;
 }
 
 /**
@@ -178,13 +250,38 @@ export function getSampleSubmissionsForTeam(teamId, rounds = []) {
 export function getCombinedSubmissionsForTeam(teamId, rounds = []) {
   if (!teamId) return [];
 
-  const sampleRecords = getSampleSubmissionsForTeam(teamId, rounds);
+  const sampleRecords = getSampleSubmissionsForTeam(teamId, rounds).filter(
+    (rec) => !isRoundAdminUnlocked(teamId, rec.roundId)
+  );
   const storedMap = readStoredSubmissionsMap();
   const demoRecords = Array.isArray(storedMap[teamId]) ? storedMap[teamId] : [];
 
   return [...demoRecords, ...sampleRecords].sort(
     (a, b) => (b.epochMs || 0) - (a.epochMs || 0)
   );
+}
+
+/**
+ * Admin-only: unlocks a team's submission lock for a specific round so they can upload again.
+ *
+ * @param {string} teamId
+ * @param {string} roundId
+ */
+export function unlockTeamRoundSubmission(teamId, roundId) {
+  if (!teamId || !roundId) {
+    throw new Error('Team ID and Round ID are required.');
+  }
+
+  try {
+    const storedMap = readStoredSubmissionsMap();
+    if (Array.isArray(storedMap[teamId])) {
+      storedMap[teamId] = storedMap[teamId].filter((rec) => rec.roundId !== roundId);
+      window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(storedMap));
+    }
+    setAdminUnlockEntry(teamId, roundId, true);
+  } catch {
+    // Ignore storage errors.
+  }
 }
 
 /**
@@ -198,6 +295,7 @@ export function saveDemoSubmissionRecord({
   problemStatementId,
   round,
   files,
+  filePreviewMap = {},
   urls,
   description,
   isResubmission = false,
@@ -231,7 +329,7 @@ export function saveDemoSubmissionRecord({
     recordSource: 'demo_submission',
     isClientGeneratedDemo: true,
     deliverables: {
-      files: extractFilesMetadata(files),
+      files: extractFilesMetadata(files, filePreviewMap),
       urls: { ...(urls || {}) },
       description: String(description || '').trim(),
     },
@@ -245,6 +343,7 @@ export function saveDemoSubmissionRecord({
       [teamId]: [record, ...existingList],
     };
     window.localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(updatedMap));
+    setAdminUnlockEntry(teamId, round.id, false);
   } catch {
     // Ignore storage quota/access errors in restricted browser contexts.
   }

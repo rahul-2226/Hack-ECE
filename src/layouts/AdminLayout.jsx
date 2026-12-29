@@ -9,7 +9,13 @@ export function AdminLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-white text-[#0F172A]">
+    <div
+      className="flex min-h-screen text-[#0F172A]"
+      style={{
+        background:
+          'linear-gradient(180deg, #F6F8FC 0%, #EEF3FA 55%, #E5EDF7 100%)',
+      }}
+    >
       <AdminSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -18,19 +24,9 @@ export function AdminLayout({ children }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader onOpenSidebar={() => setSidebarOpen(true)} />
 
-        <main className="mx-auto w-full max-w-[1600px] flex-1 space-y-6 px-5 py-6 sm:px-8 lg:px-10">
+        <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-5 py-6 sm:px-8 sm:py-8">
           {children}
         </main>
-
-        <footer className="border-t border-slate-200 bg-[#F8FAFC]">
-          <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-2 px-5 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-8 lg:px-10">
-            <span>CircuitForge ECE Hackathon • Organizer Console</span>
-            <span>
-              Frontend-only demo storage — changes persist locally in browser
-              storage.
-            </span>
-          </div>
-        </footer>
       </div>
     </div>
   );

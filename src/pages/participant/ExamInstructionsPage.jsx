@@ -155,7 +155,7 @@ export function ExamInstructionsPage() {
                 01 • General Rules
               </h3>
               <ol className="space-y-3.5 text-sm leading-relaxed text-[#334155]">
-                {(examInstructions.rules || []).map((rule, idx) => (
+                {(examInstructions.generalRules || examInstructions.rules || []).map((rule, idx) => (
                   <li key={rule} className="flex items-start gap-3.5">
                     <span className="mt-0.5 font-mono text-xs font-bold text-[#146EF5]">
                       {String(idx + 1).padStart(2, '0')}

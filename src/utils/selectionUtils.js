@@ -1,7 +1,7 @@
 import { MOCK_TEAM_WORKSPACES } from '../data/mockDashboard.js';
 import { createClientDemoTimestamp } from './timestampUtils.js';
 
-const STORAGE_KEY = 'ece_hackathon_demo_ps_selections';
+const STORAGE_KEY = 'ece_hackathon_demo_ps_selections_v2';
 
 /**
  * Evaluates a Problem Statement's selection window against the provided timestamp.
@@ -86,11 +86,35 @@ export function getTeamPsSelection(teamId) {
   if (!teamId) return null;
 
   const stored = readStoredSelections();
-  if (stored[teamId]) {
-    return stored[teamId];
+  if (Object.prototype.hasOwnProperty.call(stored, teamId)) {
+    return stored[teamId] || null;
   }
 
   return MOCK_TEAM_WORKSPACES[teamId]?.selectedProblemStatement || null;
+}
+
+/**
+ * Unlocks/clears a team's Problem Statement selection so the team can select again.
+ * Admin-only action in this frontend demonstration.
+ * Stores an explicit `null` tombstone so seeded mock selections don't reappear.
+ *
+ * @param {string} teamId
+ */
+export function unlockTeamPsSelection(teamId) {
+  if (!teamId) {
+    throw new Error('Team ID is required to unlock Problem Statement selection.');
+  }
+
+  try {
+    const current = readStoredSelections();
+    const updated = {
+      ...current,
+      [teamId]: null,
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    // Ignore storage quota/access errors in restricted environments.
+  }
 }
 
 /**

@@ -9,12 +9,13 @@ import { createClientDemoTimestamp } from './timestampUtils.js';
 export const STORAGE_KEYS = {
   TEAMS: 'ece_hackathon_demo_teams_v1',
   PS_CATALOG: 'ece_hackathon_demo_ps_catalog_v1',
-  ROUNDS: 'ece_hackathon_demo_rounds_v1',
+  ROUNDS: 'ece_hackathon_demo_rounds_v2',
   SUB_CONFIGS: 'ece_hackathon_demo_sub_configs_v1',
-  PS_SELECTIONS: 'ece_hackathon_demo_ps_selections',
+  PS_SELECTIONS: 'ece_hackathon_demo_ps_selections_v2',
   SUBMISSIONS: 'ece_hackathon_demo_submissions_v1',
+  ROUND_UNLOCKS: 'ece_hackathon_demo_round_unlocks_v1',
   ANNOUNCEMENTS: 'ece_hackathon_demo_announcements_v1',
-  INSTRUCTIONS: 'ece_hackathon_demo_instructions_v1',
+  INSTRUCTIONS: 'ece_hackathon_demo_instructions_v2',
   INSTRUCTIONS_ACK: 'ece_hackathon_demo_instructions_ack_v1',
 };
 

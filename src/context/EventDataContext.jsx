@@ -27,11 +27,13 @@ import {
   getTeamPsSelection,
   lockTeamPsSelection,
   readStoredSelections,
+  unlockTeamPsSelection,
 } from '../utils/selectionUtils';
 import {
   getCombinedSubmissionsForTeam,
   readStoredSubmissionsMap,
   saveDemoSubmissionRecord,
+  unlockTeamRoundSubmission,
 } from '../utils/submissionUtils';
 import { useNow } from '../hooks/useCountdown';
 
@@ -176,9 +178,17 @@ export function EventDataProvider({ children }) {
     return record;
   };
 
+  const unlockTeamProblemStatement = (teamId) => {
+    unlockTeamPsSelection(teamId);
+    setPsSelectionsMap(readStoredSelections());
+    setDataVersion((v) => v + 1);
+  };
+
   const getTeamSelection = (teamId) => {
     // Reading psSelectionsMap keeps React dependency explicit across renders
-    if (psSelectionsMap[teamId]) return psSelectionsMap[teamId];
+    if (Object.prototype.hasOwnProperty.call(psSelectionsMap, teamId)) {
+      return psSelectionsMap[teamId] || null;
+    }
     return getTeamPsSelection(teamId);
   };
 
@@ -187,6 +197,12 @@ export function EventDataProvider({ children }) {
     setSubmissionsMap(readStoredSubmissionsMap());
     setDataVersion((v) => v + 1);
     return record;
+  };
+
+  const unlockSubmissionForTeam = (teamId, roundId) => {
+    unlockTeamRoundSubmission(teamId, roundId);
+    setSubmissionsMap(readStoredSubmissionsMap());
+    setDataVersion((v) => v + 1);
   };
 
   const getTeamSubmissions = (teamId) => {
@@ -232,8 +248,10 @@ export function EventDataProvider({ children }) {
       psSelectionsMap,
       submissionsMap,
       lockTeamProblemStatement,
+      unlockTeamProblemStatement,
       getTeamSelection,
       recordTeamSubmission,
+      unlockSubmissionForTeam,
       getTeamSubmissions,
       resetAllDemoData,
     }),

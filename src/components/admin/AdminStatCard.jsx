@@ -1,8 +1,15 @@
 import React from 'react';
-import { MistCardSurface } from '../ui';
+import { cn } from '../../utilities/cn';
+
+const ACCENT_STYLES = {
+  blue: 'bg-[#EFF6FF] text-[#146EF5]',
+  cyan: 'bg-cyan-50 text-cyan-700',
+  emerald: 'bg-emerald-50 text-emerald-700',
+  amber: 'bg-amber-50 text-amber-700',
+};
 
 /**
- * Compact frosted-glass MistCard statistic card for Organizer overview metrics.
+ * Clean SaaS KPI statistic card for Organizer overview metrics.
  */
 export function AdminStatCard({
   label,
@@ -10,45 +17,37 @@ export function AdminStatCard({
   subtext,
   icon: Icon,
   accent = 'blue',
+  className,
 }) {
-  const toneMap = {
-    blue: 'blue',
-    cyan: 'cyan',
-    emerald: 'emerald',
-    amber: 'amber',
-    teal: 'teal',
-    rose: 'rose',
-    navy: 'navy',
-  };
-
   return (
-    <MistCardSurface
-      tone={toneMap[accent] || 'blue'}
-      className="min-h-[136px] p-5"
+    <div
+      className={cn(
+        'flex items-start justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]',
+        className
+      )}
     >
-      <div className="flex h-full flex-col justify-between gap-3">
-        <div className="flex items-start justify-between gap-3">
-          <span className="max-w-[160px] text-sm font-medium leading-snug text-white/90">
-            {label}
-          </span>
-          {Icon && (
-            <span className="card-mist__icon-oval flex h-12 w-10 shrink-0 items-center justify-center rounded-full text-white">
-              <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-            </span>
-          )}
-        </div>
-
-        <div>
-          <p className="font-display text-3xl font-light leading-none tracking-tight text-white tabular-nums">
-            {value}
+      <div className="min-w-0">
+        <p className="text-xs font-semibold text-slate-500">{label}</p>
+        <p className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0F172A]">
+          {value}
+        </p>
+        {subtext && (
+          <p className="mt-1 text-[11px] font-medium text-slate-400">
+            {subtext}
           </p>
-          {subtext && (
-            <p className="mt-1.5 text-xs font-medium text-white/80">
-              {subtext}
-            </p>
-          )}
-        </div>
+        )}
       </div>
-    </MistCardSurface>
+
+      {Icon && (
+        <span
+          className={cn(
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
+            ACCENT_STYLES[accent] || ACCENT_STYLES.blue
+          )}
+        >
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+      )}
+    </div>
   );
 }

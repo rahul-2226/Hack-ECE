@@ -12,8 +12,6 @@ export function StickyProblemPanel({ lockedSelection, fullPs }) {
   const psId = fullPs?.id || lockedSelection?.psId || 'PS';
   const title = fullPs?.title || lockedSelection?.title || 'Problem Statement';
   const category = fullPs?.category || lockedSelection?.category || 'ECE';
-  const difficulty =
-    fullPs?.difficulty || lockedSelection?.difficulty || 'Intermediate';
   const description =
     fullPs?.fullDescription ||
     lockedSelection?.description ||
@@ -69,9 +67,6 @@ export function StickyProblemPanel({ lockedSelection, fullPs }) {
           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
             <span className="rounded-md border border-[#a8caf0] bg-[#f0f7ff] px-2 py-0.5 font-medium text-[#09396b]">
               {category}
-            </span>
-            <span className="rounded-md border border-[#71a8e3]/70 bg-[#d4e4f7]/75 px-2 py-0.5 font-medium text-[#06284d]">
-              {difficulty}
             </span>
           </div>
           <h1 className="mt-2 font-display text-base font-bold text-[#04182e] leading-snug">

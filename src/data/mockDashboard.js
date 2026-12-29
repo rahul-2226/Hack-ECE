@@ -32,15 +32,7 @@ export const MOCK_TEAM_WORKSPACES = {
   },
   TEAM002: {
     members: ['Siddharth Menon', 'Divya Sharma', 'Rohan Kulkarni'],
-    selectedProblemStatement: {
-      psId: 'PS-ECE-04',
-      title: 'Sub-10mW LoRaWAN Edge Sensor Node with Energy Harvesting',
-      description:
-        'Design an ultra-low-power multi-sensor telemetry node utilizing solar/piezoelectric harvesting and adaptive sleep duty cycling for smart agriculture.',
-      status: 'Confirmed & Locked',
-      selectedAt: ANCHOR_MS - 12 * MIN,
-      demoTimestampLabel: '2026-12-18 15:24:11.209',
-    },
+    selectedProblemStatement: null,
     submissions: {
       'round-2': {
         submissionId: 'SUB-2009',

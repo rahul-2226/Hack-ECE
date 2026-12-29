@@ -1,5 +1,5 @@
-﻿import React, { useMemo, useState } from 'react';
-import { Eye, Pencil, Plus, Search, Trash2, Users } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Eye, Pencil, Plus, Search, Trash2, Unlock, Users } from 'lucide-react';
 import { AdminLayout } from '../../layouts/AdminLayout';
 import {
   AdminConfirmationModal,
@@ -26,7 +26,7 @@ const EMPTY_FORM = {
  * Passwords are intentionally excluded from normal team listing tables.
  */
 export function TeamManagement() {
-  const { teams, createTeam, updateTeam, deleteTeam } = useAdmin();
+  const { teams, createTeam, updateTeam, deleteTeam, unlockTeamPs } = useAdmin();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -39,6 +39,7 @@ export function TeamManagement() {
 
   const [detailsTeam, setDetailsTeam] = useState(null);
   const [deletingTeam, setDeletingTeam] = useState(null);
+  const [unlockingTeam, setUnlockingTeam] = useState(null);
 
   const filteredTeams = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -261,7 +262,18 @@ export function TeamManagement() {
             </td>
             <td className="whitespace-nowrap px-5 py-4">
               {team.selectedPs ? (
-                <Badge variant="primary">{team.selectedPs.psId}</Badge>
+                <div className="flex items-center gap-2">
+                  <Badge variant="primary">{team.selectedPs.psId}</Badge>
+                  <button
+                    type="button"
+                    onClick={() => setUnlockingTeam(team)}
+                    title={`Unlock PS selection for ${team.teamId} to allow another chance`}
+                    className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 transition-colors hover:bg-amber-100 cursor-pointer"
+                  >
+                    <Unlock className="h-3 w-3" aria-hidden="true" />
+                    Unlock
+                  </button>
+                </div>
               ) : (
                 <Badge variant="neutral">Not Selected</Badge>
               )}
@@ -437,13 +449,28 @@ export function TeamManagement() {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-              <p className="text-slate-400">Selected Problem Statement</p>
-              <p className="mt-1 font-semibold text-[#04182e]">
-                {detailsTeam.selectedPs
-                  ? `${detailsTeam.selectedPs.psId} — ${detailsTeam.selectedPs.title}`
-                  : 'Not Selected'}
-              </p>
+            <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
+              <div>
+                <p className="text-slate-400">Selected Problem Statement</p>
+                <p className="mt-1 font-semibold text-[#04182e]">
+                  {detailsTeam.selectedPs
+                    ? `${detailsTeam.selectedPs.psId} — ${detailsTeam.selectedPs.title}`
+                    : 'Not Selected'}
+                </p>
+              </div>
+              {detailsTeam.selectedPs && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  leftIcon={Unlock}
+                  onClick={() => {
+                    setUnlockingTeam(detailsTeam);
+                    setDetailsTeam(null);
+                  }}
+                >
+                  Unlock PS
+                </Button>
+              )}
             </div>
           </div>
         )}
@@ -461,6 +488,24 @@ export function TeamManagement() {
         message={
           deletingTeam
             ? `Are you sure you want to remove ${deletingTeam.teamId} (${deletingTeam.teamName}) from this frontend demo workspace?`
+            : ''
+        }
+      />
+
+      {/* Unlock PS Selection Confirmation (Admin Only) */}
+      <AdminConfirmationModal
+        isOpen={Boolean(unlockingTeam)}
+        onClose={() => setUnlockingTeam(null)}
+        onConfirm={() => {
+          unlockTeamPs(unlockingTeam.teamId);
+          setUnlockingTeam(null);
+        }}
+        title="Unlock Problem Statement Selection"
+        confirmLabel="Unlock & Give Another Chance"
+        variant="primary"
+        message={
+          unlockingTeam
+            ? `Unlock ${unlockingTeam.selectedPs?.psId || 'the selected PS'} for ${unlockingTeam.teamId} (${unlockingTeam.teamName})? This clears their current lock and lets the team select and double-confirm a Problem Statement again.`
             : ''
         }
       />

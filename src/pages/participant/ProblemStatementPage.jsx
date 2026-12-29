@@ -4,10 +4,9 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronRight,
   Cpu,
   Lock,
-  MousePointerClick,
+  X,
 } from 'lucide-react';
 import { DashboardProvider, useDashboard, useEventData } from '../../context';
 import { MinimalExamHeader } from '../../components/exam/MinimalExamHeader';
@@ -23,7 +22,7 @@ function ProblemStatementContent() {
   const { team, selectedProblemStatement, lockProblemStatement } =
     useDashboard();
 
-  // Right-side statement stays hidden until the participant clicks a PS in the left rail
+  // Full statement modal opens when a participant clicks any PS card
   const [activePsId, setActivePsId] = useState(null);
 
   const [candidatePs, setCandidatePs] = useState(null);
@@ -41,6 +40,26 @@ function ProblemStatementContent() {
       }
     };
   }, []);
+
+  // Close the statement modal on Escape when confirmation dialogs are not open
+  useEffect(() => {
+    if (!activePsId || confirmStage !== 0) return;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setActivePsId(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activePsId, confirmStage]);
 
   const activePs = useMemo(() => {
     if (!activePsId) return null;
@@ -103,325 +122,340 @@ function ProblemStatementContent() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0F172A] lg:h-screen lg:overflow-hidden">
+    <div
+      className="flex min-h-screen flex-col text-[#0F172A]"
+      style={{
+        background:
+          'linear-gradient(180deg, #F6F8FC 0%, #EBF1F9 55%, #E0E9F5 100%)',
+      }}
+    >
       <MinimalExamHeader />
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        {/* LEFT — Deep Sapphire Problem Statement Rail */}
-        <aside
-          aria-label="Problem Statements Navigation"
-          className="relative flex w-full shrink-0 flex-col overflow-hidden text-white lg:w-[340px] xl:w-[380px]"
-          style={{
-            background:
-              'radial-gradient(120% 90% at 15% 8%, #1346A8 0%, #0A2050 50%, #050E26 100%)',
-          }}
-        >
-          <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4">
-            <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#56E0E8]">
+      {/* Slim Stage Header Strip */}
+      <div
+        className="border-b border-white/10 text-white"
+        style={{
+          background:
+            'radial-gradient(120% 180% at 12% 0%, #1346A8 0%, #0A2050 55%, #050E26 100%)',
+        }}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-5 sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#56E0E8]">
                 Stage 3 of 5
-              </p>
-              <h2 className="mt-0.5 font-display text-base font-bold tracking-tight text-white">
-                Problem Statements
-              </h2>
+              </span>
+              <span className="text-white/25">•</span>
+              <span className="rounded-md border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-100">
+                {problemStatements.length} Challenges
+              </span>
             </div>
-            <span className="rounded-md border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-100">
-              {problemStatements.length}
-            </span>
+            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-white">
+              Problem Statements
+            </h1>
+            <p className="mt-0.5 text-sm text-sky-100/70">
+              Click any card to inspect the full statement, technical requirements, and lock your team&apos;s selection.
+            </p>
           </div>
 
-          <nav
-            aria-label="Problem statements list"
-            className="flex-1 divide-y divide-white/[0.07] overflow-y-auto"
-          >
-            {problemStatements.map((ps) => {
-              const isActive = activePsId === ps.id;
-              const isSelected = selectedProblemStatement?.psId === ps.id;
-
-              return (
-                <button
-                  key={ps.id}
-                  type="button"
-                  onClick={() => setActivePsId(ps.id)}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={cn(
-                    'group flex w-full items-center justify-between gap-3 border-l-[3px] px-6 py-4 text-left transition-colors cursor-pointer',
-                    isActive
-                      ? 'border-l-[#56E0E8] bg-white/[0.11]'
-                      : 'border-l-transparent bg-transparent hover:bg-white/[0.05]'
-                  )}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={cn(
-                          'font-mono text-[11px] font-bold tracking-wide',
-                          isActive ? 'text-[#56E0E8]' : 'text-sky-200/80'
-                        )}
-                      >
-                        {ps.id}
-                      </span>
-                      {isSelected && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-400/30">
-                          <Check className="h-2.5 w-2.5" strokeWidth={3} />
-                          Selected
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="truncate text-sm font-semibold text-white">
-                      {ps.title}
-                    </p>
-
-                    <p className="text-[11px] text-sky-100/55">
-                      {ps.category} • {ps.difficulty}
-                    </p>
-                  </div>
-
-                  <ChevronRight
-                    className={cn(
-                      'h-4 w-4 shrink-0 transition-transform',
-                      isActive
-                        ? 'translate-x-0.5 text-[#56E0E8]'
-                        : 'text-sky-200/40 group-hover:text-white'
-                    )}
-                    aria-hidden="true"
-                  />
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Bottom Next Panel Action After Locking */}
           {isTeamLocked && (
-            <div className="shrink-0 border-t border-white/10 bg-[#050E26]/70 p-5 backdrop-blur-sm">
-              <div className="mb-3 flex items-center gap-2 text-xs text-emerald-300">
-                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="font-medium">
-                  Confirmed:{' '}
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1.5 text-xs font-semibold text-emerald-200 ring-1 ring-emerald-400/35">
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  Locked:{' '}
                   <strong className="font-mono text-white">
                     {selectedProblemStatement.psId}
                   </strong>
                 </span>
-              </div>
+              </span>
+
               <button
                 type="button"
                 onClick={() => navigate('/team/exam')}
                 style={{
-                  backgroundImage: 'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
+                  backgroundImage:
+                    'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
                   boxShadow:
                     'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.65)',
                 }}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
               >
                 <span>Next: Exam Workspace</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           )}
-        </aside>
+        </div>
+      </div>
 
-        {/* RIGHT — Crisp Open White Statement Pane */}
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
-          {!activePs ? (
-            <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#146EF5]">
-                <MousePointerClick className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <h1 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#0F172A]">
-                Select a Problem Statement
-              </h1>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
-                Choose any Problem Statement from the left rail to read the full
-                challenge brief, technical requirements, and evaluation criteria.
-              </p>
-              {isTeamLocked && (
-                <button
-                  type="button"
-                  onClick={() => navigate('/team/exam')}
-                  style={{
-                    backgroundImage: 'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
-                  }}
-                  className="mt-7 inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white shadow-sm hover:brightness-110 cursor-pointer"
-                >
-                  <span>Proceed to Exam Workspace</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          ) : (
-            <>
-              <div className="flex-1 overflow-y-auto px-7 py-10 sm:px-12 lg:px-16 lg:py-12">
-                <article
-                  aria-label={`${activePs.id} full problem statement`}
-                  className="mx-auto max-w-3xl space-y-10"
-                >
-                  {/* Header */}
-                  <header className="border-b border-slate-200 pb-8">
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="font-mono font-bold uppercase tracking-wider text-[#146EF5]">
-                        {activePs.id}
-                      </span>
-                      <span className="text-slate-300">•</span>
-                      <span className="font-medium text-[#475569]">
-                        {activePs.category}
-                      </span>
-                      <span className="text-slate-300">•</span>
-                      <span className="font-medium text-[#475569]">
-                        {activePs.difficulty}
-                      </span>
-                      {isActiveSelectedByTeam && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                          <CheckCircle2 className="h-3 w-3" />
-                          Selected &amp; Locked
-                        </span>
-                      )}
-                    </div>
+      {/* Main Responsive Card Grid */}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-8 sm:px-8 sm:py-10">
+        <div
+          role="list"
+          aria-label="Available problem statements"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {problemStatements.map((ps) => {
+            const isSelected = selectedProblemStatement?.psId === ps.id;
+            const preview = ps.shortDescription || ps.fullDescription || '';
 
-                    <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-[34px]">
-                      {activePs.title}
-                    </h1>
-                  </header>
-
-                  {/* Description */}
-                  <section className="space-y-3">
-                    <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
-                      01 • Problem Description
-                    </h2>
-                    <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#334155]">
-                      {activePs.fullDescription || activePs.shortDescription}
-                    </p>
-                  </section>
-
-                  {/* Expected Solution */}
-                  {activePs.expectedSolution && (
-                    <section className="space-y-3 border-t border-slate-200 pt-8">
-                      <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
-                        02 • Expected Solution
-                      </h2>
-                      <p className="text-[15px] leading-relaxed text-[#334155]">
-                        {activePs.expectedSolution}
-                      </p>
-                    </section>
-                  )}
-
-                  {/* Technical Requirements */}
-                  {Array.isArray(activePs.technicalRequirements) &&
-                    activePs.technicalRequirements.length > 0 && (
-                      <section className="space-y-4 border-t border-slate-200 pt-8">
-                        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
-                          03 • Technical Requirements
-                        </h2>
-                        <ol className="space-y-3 text-sm leading-relaxed text-[#334155]">
-                          {activePs.technicalRequirements.map((req, idx) => (
-                            <li key={idx} className="flex items-start gap-3.5">
-                              <span className="mt-0.5 font-mono text-xs font-bold text-[#146EF5]">
-                                {String(idx + 1).padStart(2, '0')}
-                              </span>
-                              <span>{req}</span>
-                            </li>
-                          ))}
-                        </ol>
-                      </section>
-                    )}
-
-                  {/* Evaluation Criteria */}
-                  {Array.isArray(activePs.evaluationCriteria) &&
-                    activePs.evaluationCriteria.length > 0 && (
-                      <section className="space-y-4 border-t border-slate-200 pt-8">
-                        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
-                          04 • Evaluation Criteria
-                        </h2>
-                        <ul className="divide-y divide-slate-200 border-y border-slate-200 text-sm text-[#334155]">
-                          {activePs.evaluationCriteria.map((item, idx) => (
-                            <li key={idx} className="flex items-center gap-3 py-3">
-                              <Cpu className="h-3.5 w-3.5 shrink-0 text-[#146EF5]" aria-hidden="true" />
-                              <span>
-                                {typeof item === 'string'
-                                  ? item
-                                  : `${item.label || item.name || 'Criterion'}${
-                                      item.weight ? ` — ${item.weight}` : ''
-                                    }`}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    )}
-                </article>
-              </div>
-
-              {/* Sticky Bottom Confirmation Bar */}
-              <footer className="shrink-0 border-t border-slate-200 bg-[#F8FAFC] px-7 py-4 sm:px-12 lg:px-16">
-                <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-sm text-[#475569]">
-                    {isTeamLocked ? (
-                      <>
-                        <Lock className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                        <span>
-                          Confirmed{' '}
-                          <strong className="font-mono text-[#0F172A]">
-                            {selectedProblemStatement.psId}
-                          </strong>{' '}
-                          for{' '}
-                          <strong className="font-mono text-[#0F172A]">
-                            {team.teamId}
-                          </strong>
-                          .
-                        </span>
-                      </>
-                    ) : (
-                      <span>
-                        Lock{' '}
-                        <strong className="font-mono text-[#0F172A]">
-                          {activePs.id}
-                        </strong>{' '}
-                        for team{' '}
-                        <strong className="font-mono text-[#0F172A]">
-                          {team.teamId}
-                        </strong>
-                        .
+            return (
+              <button
+                key={ps.id}
+                type="button"
+                role="listitem"
+                onClick={() => setActivePsId(ps.id)}
+                className={cn(
+                  'group flex h-full flex-col justify-between rounded-2xl border bg-white p-6 text-left shadow-[0_2px_10px_-4px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(13,99,243,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146EF5] cursor-pointer',
+                  isSelected
+                    ? 'border-emerald-400/90 ring-1 ring-emerald-200'
+                    : 'border-slate-200/90 hover:border-[#257BFF]/60'
+                )}
+              >
+                <div>
+                  {/* Top Meta Row */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-bold tracking-wide text-[#146EF5]">
+                      {ps.id}
+                    </span>
+                    {isSelected && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                        <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                        Selected
                       </span>
                     )}
                   </div>
 
-                  {isTeamLocked ? (
-                    <button
-                      type="button"
-                      onClick={() => navigate('/team/exam')}
-                      style={{
-                        backgroundImage:
-                          'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
-                        boxShadow:
-                          'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.55)',
-                      }}
-                      className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
-                    >
-                      <span>Proceed to Exam Workspace</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleStartSelection(activePs)}
-                      style={{
-                        backgroundImage:
-                          'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
-                        boxShadow:
-                          'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.55)',
-                      }}
-                      className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
-                    >
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      <span>Confirm &amp; Lock {activePs.id}</span>
-                    </button>
+                  {/* Title */}
+                  <h2 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0D63F3]">
+                    {ps.title}
+                  </h2>
+
+                  {/* Category */}
+                  <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                    {ps.category}
+                  </p>
+
+                  {/* Compact Description Preview */}
+                  {preview && (
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[#475569]">
+                      {preview}
+                    </p>
                   )}
                 </div>
-              </footer>
-            </>
-          )}
-        </main>
-      </div>
+
+                {/* Footer Cue */}
+                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold">
+                  <span className="text-[#0D63F3] group-hover:underline">
+                    View Full Statement
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 text-[#146EF5] transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </main>
+
+      {/* Full Statement Modal Window */}
+      {activePs && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ps-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050E26]/65 p-4 backdrop-blur-[3px] sm:p-6"
+          onClick={() => {
+            if (confirmStage === 0) setActivePsId(null);
+          }}
+        >
+          <div
+            className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_-16px_rgba(5,14,38,0.45)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-[#F8FAFC] px-6 py-5 sm:px-8">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span className="font-mono font-bold uppercase tracking-wider text-[#146EF5]">
+                    {activePs.id}
+                  </span>
+                  <span className="text-slate-300">•</span>
+                  <span className="font-medium text-[#475569]">
+                    {activePs.category}
+                  </span>
+                  {isActiveSelectedByTeam && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                      <CheckCircle2 className="h-3 w-3" />
+                      Selected &amp; Locked
+                    </span>
+                  )}
+                </div>
+
+                <h2
+                  id="ps-modal-title"
+                  className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-[#0F172A] sm:text-2xl"
+                >
+                  {activePs.title}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActivePsId(null)}
+                aria-label="Close problem statement window"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </header>
+
+            {/* Scrollable Full Statement Body */}
+            <div className="flex-1 space-y-8 overflow-y-auto px-6 py-7 sm:px-8">
+              {/* Description */}
+              <section className="space-y-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                  01 • Problem Description
+                </h3>
+                <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#334155]">
+                  {activePs.fullDescription || activePs.shortDescription}
+                </p>
+              </section>
+
+              {/* Expected Solution */}
+              {activePs.expectedSolution && (
+                <section className="space-y-2.5 border-t border-slate-200 pt-7">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                    02 • Expected Solution
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-[#334155]">
+                    {activePs.expectedSolution}
+                  </p>
+                </section>
+              )}
+
+              {/* Technical Requirements */}
+              {Array.isArray(activePs.technicalRequirements) &&
+                activePs.technicalRequirements.length > 0 && (
+                  <section className="space-y-3.5 border-t border-slate-200 pt-7">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                      03 • Technical Requirements
+                    </h3>
+                    <ol className="space-y-3 text-sm leading-relaxed text-[#334155]">
+                      {activePs.technicalRequirements.map((req, idx) => (
+                        <li key={idx} className="flex items-start gap-3">
+                          <span className="mt-0.5 font-mono text-xs font-bold text-[#146EF5]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{req}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+
+              {/* Evaluation Criteria */}
+              {Array.isArray(activePs.evaluationCriteria) &&
+                activePs.evaluationCriteria.length > 0 && (
+                  <section className="space-y-3.5 border-t border-slate-200 pt-7">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                      04 • Evaluation Criteria
+                    </h3>
+                    <ul className="divide-y divide-slate-200 border-y border-slate-200 text-sm text-[#334155]">
+                      {activePs.evaluationCriteria.map((item, idx) => (
+                        <li key={idx} className="flex items-center gap-3 py-3">
+                          <Cpu
+                            className="h-3.5 w-3.5 shrink-0 text-[#146EF5]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {typeof item === 'string'
+                              ? item
+                              : `${item.label || item.name || 'Criterion'}${
+                                  item.weight ? ` — ${item.weight}` : ''
+                                }`}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+            </div>
+
+            {/* Modal Footer Actions */}
+            <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-[#F8FAFC] px-6 py-4 sm:px-8">
+              <div className="flex items-center gap-2 text-sm text-[#475569]">
+                {isActiveSelectedByTeam ? (
+                  <>
+                    <Lock
+                      className="h-4 w-4 shrink-0 text-emerald-600"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Locked{' '}
+                      <strong className="font-mono text-[#0F172A]">
+                        {selectedProblemStatement.psId}
+                      </strong>{' '}
+                      for{' '}
+                      <strong className="font-mono text-[#0F172A]">
+                        {team.teamId}
+                      </strong>
+                      . Only an admin can unlock this to give another chance.
+                    </span>
+                  </>
+                ) : !isTeamLocked ? (
+                  <span>
+                    Select{' '}
+                    <strong className="font-mono text-[#0F172A]">
+                      {activePs.id}
+                    </strong>{' '}
+                    for team{' '}
+                    <strong className="font-mono text-[#0F172A]">
+                      {team.teamId}
+                    </strong>{' '}
+                    (double confirmation required).
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setActivePsId(null)}
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-[#334155] transition-colors hover:bg-slate-100 cursor-pointer"
+                >
+                  Close
+                </button>
+
+                {isActiveSelectedByTeam ? (
+                  <span className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-semibold text-emerald-700">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Selected</span>
+                  </span>
+                ) : !isTeamLocked ? (
+                  <button
+                    type="button"
+                    onClick={() => handleStartSelection(activePs)}
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(180deg, #257BFF 0%, #0D63F3 100%)',
+                      boxShadow:
+                        'inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 18px -8px rgba(13,99,243,0.55)',
+                    }}
+                    className="inline-flex h-10 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition-[filter] hover:brightness-110 cursor-pointer"
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Confirm &amp; Lock {activePs.id}</span>
+                  </button>
+                ) : null}
+              </div>
+            </footer>
+          </div>
+        </div>
+      )}
 
       <FirstConfirmationModal
         ps={candidatePs}

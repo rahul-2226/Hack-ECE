@@ -278,6 +278,14 @@ export function AdminProvider({ children }) {
     setAnnouncements((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const unlockTeamPs = (teamId) => {
+    eventData.unlockTeamProblemStatement(teamId);
+  };
+
+  const unlockTeamSubmission = (teamId, roundId) => {
+    eventData.unlockSubmissionForTeam(teamId, roundId);
+  };
+
   const value = {
     now,
     adminSession,
@@ -296,6 +304,8 @@ export function AdminProvider({ children }) {
     createTeam,
     updateTeam,
     deleteTeam,
+    unlockTeamPs,
+    unlockTeamSubmission,
     assignOrRegenerateCredentials,
     createProblemStatement,
     updateProblemStatement,

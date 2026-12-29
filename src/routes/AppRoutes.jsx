@@ -10,8 +10,6 @@ import { SubmissionPage } from '../pages/participant/SubmissionPage';
 import { SubmissionSuccess } from '../pages/participant/SubmissionSuccess';
 import { SubmissionHistory } from '../pages/participant/SubmissionHistory';
 import { ProtectedTeamRoute } from '../components/auth/ProtectedTeamRoute';
-import { ParticipantPlaceholderPage } from '../pages/participant/ParticipantPlaceholderPage';
-import { OrganizerPlaceholderPage } from '../pages/organizer/OrganizerPlaceholderPage';
 import { AdminLogin } from '../pages/admin/AdminLogin';
 import { AdminDashboard } from '../pages/admin/AdminDashboard';
 import { TeamManagement } from '../pages/admin/TeamManagement';
@@ -269,27 +267,11 @@ export function AppRoutes() {
       />
       <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
 
-      {/* Participant Portal Route Redirect & Legacy Placeholder */}
+      {/* Legacy Portal Redirects */}
       <Route path="/participant" element={<Navigate to="/login" replace />} />
-      <Route
-        path="/participant/*"
-        element={
-          <PublicLayout>
-            <ParticipantPlaceholderPage />
-          </PublicLayout>
-        }
-      />
-
-      {/* Organizer Portal Route Redirect & Legacy Placeholder */}
+      <Route path="/participant/*" element={<Navigate to="/login" replace />} />
       <Route path="/organizer" element={<Navigate to="/admin/login" replace />} />
-      <Route
-        path="/organizer/*"
-        element={
-          <PublicLayout>
-            <OrganizerPlaceholderPage />
-          </PublicLayout>
-        }
-      />
+      <Route path="/organizer/*" element={<Navigate to="/admin/login" replace />} />
 
       <Route path="/home" element={<Navigate to="/login" replace />} />
       <Route

@@ -4,35 +4,38 @@
  */
 export const MOCK_EXAM_INSTRUCTIONS = {
   examTitle: 'ECE Hackathon Sequential Online Examination 2026',
-  eventDuration: '3 Sequential Rounds • 55 Mins Per Round (Demo Schedule)',
+  eventDuration: '3 Sequential Rounds • Frontend Demo Schedule',
   organizerNote: 'Department of Electronics & Communication Engineering',
   requireAcknowledgement: true,
   generalRules: [
-    'This portal operates as a sequential examination system. Complete each stage in order: Instructions → Problem Statement Selection → Examination Rounds.',
-    'Only the currently unlocked examination round can be accessed. Future rounds remain locked until the previous round scheduled end time passes.',
-    'Each team must work strictly under its assigned Team ID and credentials.',
+    'This portal runs as a sequential examination: Login → Instructions & Rules → Problem Statements → Exam Workspace (Round 1 → Round 2 → Round 3). You must acknowledge these rules before proceeding.',
+    'Log in strictly with the Team ID and password issued by the organizers. Do not share credentials; view your team roster via the team name dropdown and log out from the top-right corner.',
+    'The event has 3 rounds that unlock sequentially based on schedule. A round opens only after the previous round’s scheduled end time has passed and its own start time is reached (not based on whether you submitted early).',
+    'Hover over any locked round tab inside the Exam Workspace to see the live countdown timer showing how much time remains until it unlocks.',
   ],
   importantInstructions: [
-    'Read all problem statements carefully before locking your selection. You may select exactly ONE Problem Statement.',
-    'Problem Statement selection requires a two-step review and final confirmation.',
-    'Do not refresh unnecessarily during external exam launches; keep this portal tab open at all times.',
+    'All Problem Statements are open and available to every team with no separate Open, Upcoming, or Closed time-window restrictions. Click any PS on the left panel to read its full statement on the right.',
+    'Each team may select exactly ONE Problem Statement. Selection requires two-step confirmation (review and final lock) and cannot be changed once locked.',
+    'Keep this examination portal tab open while working on external platforms so your Problem Statement, countdown timer, and Submit button stay accessible.',
+    'Once you submit a round, it locks into Read-Only Mode inside this portal. Always verify your work carefully before confirming final submission.',
   ],
   psSelectionProcess:
-    'During the open PS Selection Window, inspect all available ECE Problem Statements, select one challenge, review your choice, and complete the final confirmation modal to permanently lock it.',
+    'All available ECE Problem Statements are open to every team. Click any Problem Statement in the left sidebar to view its description, requirements, expected outcome, and evaluation criteria. Use the bottom confirmation button and complete both confirmation steps to lock your choice. Your locked Problem Statement remains visible on the left throughout all three rounds.',
   closedWindowInstructions:
-    'The Problem Statement selection window has closed and your team did not lock a selection. Please contact the Examination Control Desk / Event Organizers for manual assistance.',
+    'If your team is unable to lock a Problem Statement or needs assistance, please contact the Examination Control Desk / Event Organizers.',
   externalWebsiteRules:
-    'Round 1 (and external activity rounds) open external assessment platforms inside the Examination Viewer or in a new browser tab if the external site restricts iframe embedding.',
+    'Round 1 uses CompCarta EDA Cloud (https://compcarta.com/edacloud/), which opens in its own browser tab so your login session and cookies work reliably. Return to this portal tab to view your Problem Statement, track the timer, and submit your work. Full Screen mode is available in the workspace bar for embedded rounds.',
   submissionRules:
-    'For internal submission rounds, verify all files, URLs, and technical descriptions on the review screen before completing final confirmation. Timestamps are captured with millisecond precision using your browser clock for demo purposes.',
+    'Every active round—including Round 1—includes a Submit button in the workspace bar. Before submitting, you must complete two-step confirmation (Review → Final Confirmation). Each submission generates a Submission ID and millisecond-precision timestamp (captured from your browser clock in this frontend demo) and locks the round into Read-Only Mode inside this portal. Note: locking edits directly inside CompCarta itself requires future backend/API integration.',
   technicalRequirements: [
-    'Modern desktop browser (Chrome, Edge, or Firefox) with JavaScript enabled',
-    'Stable internet connection for external EDA Cloud access',
-    'Allow pop-ups/new tabs when launching external examination platforms',
+    'Modern desktop browser (Chrome, Edge, or Firefox) with JavaScript enabled.',
+    'Stable internet connection for CompCarta EDA Cloud and external round platforms.',
+    'Allow opening new browser tabs for external platforms and keep first-party cookies enabled so external logins persist.',
+    'Desktop or laptop display recommended for the split-panel Problem Statement and examination workspace.',
   ],
   disqualificationRules: [
-    'Sharing team credentials or submitting work belonging to another team.',
-    'Attempting to bypass round schedules or manipulate examination records.',
-    'Submitting external links that are inaccessible or contain plagiarized designs.',
+    'Sharing team credentials, accessing another team’s account, or submitting work belonging to another team.',
+    'Attempting to bypass sequential round schedules, tamper with examination records, or edit external project work after the recorded submission timestamp.',
+    'Submitting broken, inaccessible, or plagiarized links, schematics, or designs.',
   ],
 };

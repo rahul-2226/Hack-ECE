@@ -32,9 +32,10 @@ export const MOCK_ROUNDS = [
       'Complete assessment before Round 1 scheduled end time',
     ],
     instructions: [
-      'Keep your selected Problem Statement visible in the left panel throughout the exam.',
-      'Use the right-side Examination Viewer to access CompCarta EDA Cloud (or open in a new tab if embedding is blocked).',
-      'Complete all EDA Cloud tasks before the Round 1 HH:MM:SS timer reaches 00:00:00.',
+      'Click the Open CompCarta EDA Cloud link below to launch the design tool in a new browser tab.',
+      'Build, simulate, and verify your circuit/RTL for your locked Problem Statement shown on the left.',
+      'Export your Round 1 deliverable (PDF report, schematic/netlist screenshots, or ZIP bundle).',
+      'Upload your file below, click View to verify it, and submit. Once uploaded, you can only view the file—only an admin can unlock resubmission.',
     ],
     evaluationCriteria: [
       { criterion: 'EDA Schematic & Netlist Accuracy', weight: '40%' },
@@ -74,9 +75,10 @@ export const MOCK_ROUNDS = [
       'Verification testbench log showing pass/fail assertions',
     ],
     instructions: [
-      'Refer to your locked Problem Statement in the left panel.',
-      'Access the configured Round 2 workspace URL or proceed directly to the Round 2 submission desk.',
-      'Complete review and final confirmation before the Round 2 timer ends.',
+      'Refer to your locked Problem Statement specifications on the left panel.',
+      'Complete circuit schematics, Verilog/VHDL testbenches, or firmware simulations with verified waveforms.',
+      'Package your simulation logs, annotated plots, and testbench report into a PDF, image(s), or ZIP file.',
+      'Upload your file below, preview it with View, and confirm submission. After submission it locks to Read-Only mode unless an admin grants re-upload access.',
     ],
     evaluationCriteria: [
       { criterion: 'Simulation Accuracy & Coverage', weight: '35%' },
@@ -116,9 +118,10 @@ export const MOCK_ROUNDS = [
       'End-to-end integration summary and optional demo video URL',
     ],
     instructions: [
-      'Keep your Problem Statement specifications in view on the left panel.',
-      'Upload final deliverables and technical description before Round 3 closes.',
-      'Complete both review and final confirmation stages.',
+      'Verify your final prototype or end-to-end simulation meets every requirement in your locked Problem Statement.',
+      'Prepare your final presentation deck (PDF, max 12 slides), hardware bench captures, and integration notes.',
+      'Upload your final deliverable file(s) below and click View to double-check every file before submitting.',
+      'Confirm final submission before the Round 3 timer expires. Submitted files remain view-only unless unlocked by an admin.',
     ],
     evaluationCriteria: [
       { criterion: 'Prototype Functionality & Reliability', weight: '40%' },
